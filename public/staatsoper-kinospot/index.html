@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Haus der Begegnung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -160,10 +161,42 @@ footer .inner { display: flex; justify-content: space-between; gap: 16px; flex-w
   .moods { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .hero > img { animation: none; } html { scroll-behavior: auto; } }
+
+/* Storyboard */
+.chapter { margin-top: 72px; }
+.chapter:first-of-type { margin-top: 0; }
+.ch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; }
+.ch-head h3 { font-size: clamp(34px, 4vw, 52px); line-height: .95; }
+.frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 18px; }
+.frame { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.frame img, .frame .black { width: 100%; aspect-ratio: 785 / 331; object-fit: cover; display: block; background: #000; }
+.frame .black { display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; border: 1px solid var(--line); }
+.frame .black span { font-family: var(--poster); text-transform: uppercase; color: var(--ivory); font-size: clamp(18px, 2vw, 26px); line-height: 1.05; }
+.frame figcaption { display: flex; flex-direction: column; gap: 5px; }
+.frame .no { font-family: var(--mono); font-size: 13px; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.frame .what { color: var(--ivory); font-size: 15.5px; line-height: 1.45; }
+.frame .how { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--mute); }
+
+/* Shotlist */
+.tablewrap { overflow-x: auto; border-top: 1px solid var(--line); }
+table.shotlist { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+table.shotlist th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); padding: 12px 14px 10px 0; border-bottom: 1px solid var(--line); }
+table.shotlist td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); color: var(--ivory); vertical-align: top; }
+table.shotlist td.n, table.shotlist td.t { font-family: var(--mono); font-size: 13.5px; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.shotlist td.o { color: var(--body); }
+
+/* Questions */
+.qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; counter-reset: q; }
+.q { border-top: 1px solid var(--line); padding: 24px 0 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.q h3 { font-size: 28px; line-height: 1; }
+.q ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.q li { font-size: 15.5px; line-height: 1.55; padding-left: 18px; position: relative; color: var(--ivory); }
+.q li::before { content: ""; position: absolute; left: 0; top: .78em; width: 8px; height: 1px; background: var(--gold); }
+@media (max-width: 960px) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qs { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .frames { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-
 
 <header class="top pad">
   <div class="inner">
@@ -175,11 +208,11 @@ footer .inner { display: flex; justify-content: space-between; gap: 16px; flex-w
 <div class="hero pad">
   <img src="img/st-nacht-2.jpg" alt="Das ältere Paar auf der Treppe des Nationaltheaters bei Nacht, um sie herum strömen die Gäste (Moodstill)">
   <div class="inner">
-    <p class="mono gold">TC 00:00:00:00 — 00:00:30:00 · Kino 7.1</p>
+    <p class="mono gold">TC 00:00:00:00 — 00:00:45:00 · Kino</p>
     <h1>Haus der<br>Begegnung</h1>
     <div class="row">
       <p class="claim">„Bayerische Staatsoper. Ein Haus für alle.“</p>
-      <p class="mono">Kinospot 30 Sek. · Langversion 1:30 Min.</p>
+      <p class="mono">Kinospot 45 Sek. · Storyboard</p>
     </div>
   </div>
 </div>
@@ -187,210 +220,92 @@ footer .inner { display: flex; justify-content: space-between; gap: 16px; flex-w
 <nav class="nav pad" aria-label="Kapitel">
   <div class="inner mono">
     <a href="#idee">Idee</a>
-    <a href="#moods">Moods</a>
-    <a href="#spot">Spot 30 Sek.</a>
-    <a href="#figuren">Figuren</a>
-    <a href="#lang">Langversion 1:30</a>
-    <a href="#produktion">Produktion</a>
+    <a href="#storyboard">Storyboard</a>
+    <a href="#shotlist">Shotlist</a>
+    <a href="#fragen">Offene Fragen</a>
   </div>
 </nav>
 
 <main>
   <section class="block pad" id="idee">
     <div class="inner">
-      <div class="kick"><p class="mono gold">Die Idee</p><p class="mono">01</p></div>
+      <div class="kick"><p class="mono gold">Die Idee</p><p class="mono">45 Sek.</p></div>
       <div class="two">
-        <h2>Eine Piazza, auf die abends alle kommen</h2>
-        <p class="lead">Die Oper ist ein Haus der Begegnung. Der Film zeigt die Begegnungen vor der Vorstellung nah, laut und in Bewegung. Er endet im dunklen Saal, wo alle in einem Moment dasselbe fühlen.</p>
-      </div>
-      <div class="pillars">
-        <div><p class="mono gold">Bildsprache</p><p>Balenciaga-Ästhetik. Große, ruhige Einstellungen wie im Fashion-Shooting, Blicke direkt in die Kamera. Weitwinkel, Untersicht, Vogelperspektive, Schnorchelobjektiv.</p></div>
-        <div><p class="mono gold">Figuren</p><p>Zwei Gäste-Geschichten: Mutter (40) mit Tochter (um die 19) und ein älteres, sehr gestyltes Paar. Dazu eine edgy Freundesgruppe um die 30.</p></div>
-        <div><p class="mono gold">Musik</p><p>Bis zum Saal nur Sounddesign, etwas lauter als gewohnt. Mit dem Sprung in den Saal sind wir mitten im Walkürenritt, gespielt vom Bayerischen Staatsorchester, im Kino aus allen Richtungen.</p></div>
-        <div><p class="mono gold">Leitgedanke</p><p>„Bayerische Staatsoper. Ein Haus für alle.“</p></div>
-      </div>
-      <div class="rule">
-        <div><p class="mono gold">Regel 1</p><p>Die Bühne ist nie im Bild.</p></div>
-        <div><p class="mono gold">Regel 2</p><p>Im Saal ist es dunkel, die Vorstellung läuft.</p></div>
-        <div><p class="mono gold">Regel 3</p><p>Das Orchester sehen wir als Graben, Bögen und Dirigenten.</p></div>
+        <h2>Bevor sich der Vorhang hebt, gehört die Bühne dem Publikum.</h2>
+        <p class="lead">Der Spot erzählt einen Abend an der Bayerischen Staatsoper vom Max-Joseph-Platz über Garderobe und Foyer bis in den Saal, wo sich zweitausend Fremde für ein paar Stunden einen Raum teilen. Der Schnitt springt im Takt der Musik von Moment zu Moment, laut, roh und mit hartem Blitzlicht, während jedes einzelne Bild so streng komponiert und makellos ausgeleuchtet ist wie eine Luxuskampagne aus Paris oder New York.</p>
       </div>
     </div>
   </section>
 
-  <section class="block pad" id="moods">
+  <section class="block pad" id="storyboard">
     <div class="inner">
-      <div class="kick"><p class="mono gold">Moods</p><p class="mono">Bildsprache</p></div>
-      <div class="moods">
-        <figure class="mood"><img src="img/mf-aussen.jpg" alt="Gäste kommen von allen Seiten über den Max-Joseph-Platz. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Piazza</p><p>Gäste kommen von allen Seiten über den Max-Joseph-Platz.</p></figcaption></figure>
-        <figure class="mood"><img src="img/mf-einlass.jpg" alt="Weitwinkel unter dem Kugellüster, die Mutter reicht zwei Karten. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Einlass</p><p>Weitwinkel unter dem Kugellüster, die Mutter reicht zwei Karten.</p></figcaption></figure>
-        <figure class="mood"><img src="img/mf-schuhe.jpg" alt="Lackpumps auf Marmor, jeder Schritt einzeln und etwas zu laut. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Schritte</p><p>Lackpumps auf Marmor, jeder Schritt einzeln und etwas zu laut.</p></figcaption></figure>
-        <figure class="mood"><img src="img/mf-garderobe.jpg" alt="Garderobentresen senkrecht von oben: Hände, Mäntel, Messingmarken. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Vogelperspektive</p><p>Garderobentresen senkrecht von oben: Hände, Mäntel, Messingmarken.</p></figcaption></figure>
-        <figure class="mood"><img src="img/st-foyer.jpg" alt="Frontal zwischen zwei Säulen, ausdrucksloser Blick in die Kamera. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Fashion-Shot</p><p>Frontal zwischen zwei Säulen, ausdrucksloser Blick in die Kamera.</p></figcaption></figure>
-        <figure class="mood"><img src="img/st-bar.jpg" alt="Handkamera in der Freundesgruppe, Lachen, Anstoßen. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Bar</p><p>Handkamera in der Freundesgruppe, Lachen, Anstoßen.</p></figcaption></figure>
-        <figure class="mood"><img src="img/st-tablett.jpg" alt="Die Kamera auf dem Silbertablett, er greift nach dem Glas. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Tablett</p><p>Die Kamera fährt auf dem Silbertablett durch die Menge, er greift nach dem Glas.</p></figcaption></figure>
-        <figure class="mood"><img src="img/st-graben.jpg" alt="Senkrecht von oben im Dunkeln, Pultlampen und Bögen. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Graben</p><p>Senkrecht von oben im Dunkeln, Pultlampen und Bögen.</p></figcaption></figure>
-        <figure class="mood"><img src="img/st-vorhang-voll.jpg" alt="Blick durch den roten Samtvorhang in den vollen, abgedunkelten Saal (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Vorhang</p><p>Durch den Vorhang in den vollen Saal, kurz bevor es dunkel wird.</p></figcaption></figure>
-        <figure class="mood"><img src="img/mf-loge.jpg" alt="Dunkel und frontal, alle reglos, sie legt den Kopf auf seine Schulter. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Loge</p><p>Dunkel und frontal, alle reglos, sie legt den Kopf auf seine Schulter.</p></figcaption></figure>
-        <figure class="mood"><img src="img/st-portrait.jpg" alt="Ein Gesicht im dunklen Saal, nur vom Licht der Bühne getroffen. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Porträt</p><p>Gesichter im Dunkeln, nur vom Licht der Bühne getroffen.</p></figcaption></figure>
-        <figure class="mood"><img src="img/mf-tochter.jpg" alt="Das Licht der Bühne spiegelt sich in den Augen der Tochter. (Moodstill)" loading="lazy"><figcaption><p class="mono gold">Augen</p><p>Das Licht der Bühne spiegelt sich in den Augen der Tochter.</p></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="block pad" id="spot">
-    <div class="inner">
-      <div class="kick"><p class="mono gold">Kinospot · 30 Sekunden</p><p class="mono">Kino 7.1</p></div>
-      <p class="lead" style="margin-bottom:64px">Von der Piazza vor dem Haus bis zu dem einen Moment im Saal, in dem alle aufstehen.</p>
-
-      <div class="phase">
-        <div class="phase-h"><p class="mono gold">00–15</p><h3>Die Piazza</h3><p>Kurz und auf den Takt geschnitten. Nur Sounddesign, nah und etwas zu laut.</p></div>
-        <div class="shots">
-          <div class="shot"><p class="tc">00–02</p><p class="img"><b>Außen.</b> Das Nationaltheater bei Nacht, symmetrische Totale aus leichter Untersicht. Die Säulen leuchten, von allen Seiten kommen Gäste über den Max-Joseph-Platz wie auf eine Piazza.</p><p class="snd">Schritte auf Pflaster, Stimmen von allen Seiten, eine Tram in der Ferne.</p></div>
-          <div class="shot"><p class="tc">02–04</p><p class="img"><b>Treppe.</b> Weitwinkel, extreme Untersicht. Das ältere Paar steht still auf den Stufen, um sie herum fließen die Gäste. Sie, silberner Bob, schwarze Sonnenbrille, skulpturale Robe, schaut direkt in die Kamera.</p><p class="snd">Absätze auf Stein, Stoff raschelt, nah und etwas zu laut.</p></div>
-          <div class="shot"><p class="tc">04–05</p><p class="img"><b>Schuhe.</b> Schnorchelobjektiv auf Bodenhöhe zwischen den Füßen hindurch: weiße Sneaker, Lackpumps, Oxfords, ein Seidensaum.</p><p class="snd">Jeder Schritt einzeln: Highheels, Sneaker, Ledersohlen.</p></div>
-          <div class="shot"><p class="tc">05–07</p><p class="img"><b>Einlass.</b> Weitwinkel von unten unter dem Kugellüster. Die Mutter reicht zwei Karten, die Tochter legt den Kopf in den Nacken und schaut nach oben.</p><p class="snd">Gemurmel unter der hohen Decke, Kartenabriss.</p></div>
-          <div class="shot"><p class="tc">07–08</p><p class="img"><b>Garderobe.</b> Vogelperspektive senkrecht auf den Tresen: Hände, Mäntel, Messingmarken.</p><p class="snd">Garderobenmarken klacken auf den Tresen, Bügel.</p></div>
-          <div class="shot"><p class="tc">08–10</p><p class="img"><b>Säulenfoyer.</b> Frontal zwischen zwei Säulen, wie ein Fashion-Shot. Er nimmt ihr den Mantel ab, darunter die Robe. Sie schaut ausdruckslos in die Kamera.</p><p class="snd">Mantelstoff gleitet, Highheels auf Marmor.</p></div>
-          <div class="shot"><p class="tc">10–12</p><p class="img"><b>Bar.</b> Handkamera mitten in der Freundesgruppe, Lachen, Anstoßen. Der Mann mit rasiertem Kopf dreht sich und schaut ins Objektiv.</p><p class="snd">Gläser stoßen an, Lachen, Gemurmel der Bar.</p></div>
-          <div class="shot"><p class="tc">12–14</p><p class="img"><b>Tablett.</b> Die Kamera fährt auf einem Silbertablett durch die Menge und stellt ein Glas vor ihm ab. Er nickt, ohne hinzusehen.</p><p class="snd">Das Glas setzt hart auf dem Marmor auf.</p></div>
-          <div class="shot"><p class="tc">14–15</p><p class="img"><b>Untersicht.</b> Vom Boden aus: die Frau mit Buzzcut im Ledertrench über dem Silberkleid schaut auf uns herab.</p><p class="snd">Leder knarzt.</p></div>
+      <div class="kick"><p class="mono gold">Storyboard · Kinospot 45 Sek.</p><p class="mono">In Filmreihenfolge</p></div>
+      <div class="chapter">
+        <div class="ch-head"><h3>Ankommen</h3><p class="mono gold">00:00–00:12 · 1/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="img/sb-01.jpg" alt="Storyboard 01: Dicht hinter dem Mann im Daunenmantel. Er geht aus dem Bild, dahinter Mutter und Tochter." loading="lazy"><figcaption><p class="no">01 · 00:00–00:04 · 4 s</p><p class="what">Dicht hinter dem Mann im Daunenmantel. Er geht aus dem Bild, dahinter Mutter und Tochter.</p><p class="how">Handkamera · Musik leise</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-02.jpg" alt="Storyboard 02: Oboe." loading="lazy"><figcaption><p class="no">02 · 00:04–00:05 · 1 s</p><p class="what">Oboe.</p><p class="how">Insert, Nahlinse · Musik leise</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-03.jpg" alt="Storyboard 03: Das alte Paar steht reglos, Blick in die Linse. Die Gäste ziehen verwischt vorbei." loading="lazy"><figcaption><p class="no">03 · 00:05–00:07 · 2 s</p><p class="what">Das alte Paar steht reglos, Blick in die Linse. Die Gäste ziehen verwischt vorbei.</p><p class="how">Ultraweit, Blitz, Langzeit</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-04.jpg" alt="Storyboard 04: Von innen: Die Mutter gibt die Tickets ab, die Tochter sieht das Haus zum ersten Mal." loading="lazy"><figcaption><p class="no">04 · 00:07–00:09 · 2 s</p><p class="what">Von innen: Die Mutter gibt die Tickets ab, die Tochter sieht das Haus zum ersten Mal.</p><p class="how">Handkamera, VHS</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-05.jpg" alt="Storyboard 05: Highheels im Gedränge." loading="lazy"><figcaption><p class="no">05 · 00:09–00:10 · 1 s</p><p class="what">Highheels im Gedränge.</p><p class="how">Handkamera am Boden, VHS</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-06.jpg" alt="Storyboard 06: Senkrecht von oben: ein Berg aus Mänteln, von allen Seiten Hände mit Marken." loading="lazy"><figcaption><p class="no">06 · 00:10–00:12 · 2 s</p><p class="what">Senkrecht von oben: ein Berg aus Mänteln, von allen Seiten Hände mit Marken.</p><p class="how">Topshot vom Galgen, Blitz</p></figcaption></figure>
         </div>
       </div>
-
-      <div class="phase">
-        <div class="phase-h"><p class="mono gold">15–19</p><h3>Graben und Licht</h3><p>Das Orchester stimmt ein, der Kronleuchter wird gedimmt. Dann Stille.</p></div>
-        <div class="shots">
-          <div class="shot"><p class="tc">15–16</p><p class="img"><b>Orchestergraben.</b> Senkrecht von oben im Dunkeln: Pultlampen, Musiker in Schwarz, die Bögen heben sich.</p><p class="snd">Das Orchester stimmt ein: die Oboe gibt den Ton, Streicher, Blech und Pauke durcheinander.</p></div>
-          <div class="shot"><p class="tc">16–17</p><p class="img"><b>Bögen.</b> Schnorchelobjektiv dicht über den Saiten, ein Lichtstrahl, oben schneidet die Hand des Dirigenten ins Bild.</p><p class="snd">Ein Cello stimmt nach, dann Stille.</p></div>
-          <div class="shot"><p class="tc">17–19</p><p class="img"><b>Kronleuchter.</b> Von unten: Der große Kronleuchter wird langsam gedimmt, der volle Saal versinkt im Dunkel.</p><p class="snd">Stille. Nur das Rascheln im Saal.</p></div>
+      <div class="chapter">
+        <div class="ch-head"><h3>Vor dem Vorhang</h3><p class="mono gold">00:12–00:24 · 2/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="img/sb-07.jpg" alt="Storyboard 07: Am Spiegel richtet die Tochter der Mutter den Lippenstift." loading="lazy"><figcaption><p class="no">07 · 00:12–00:15 · 3 s</p><p class="what">Am Spiegel richtet die Tochter der Mutter den Lippenstift.</p><p class="how">Weitwinkel im Spiegel · Musik leise</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-08.jpg" alt="Storyboard 08: Tableau: Er nimmt ihr den Mantel ab wie seit fünfzig Jahren. Alle stehen still." loading="lazy"><figcaption><p class="no">08 · 00:15–00:17 · 2 s</p><p class="what">Tableau: Er nimmt ihr den Mantel ab wie seit fünfzig Jahren. Alle stehen still.</p><p class="how">Ultraweit, zentral, Blitz</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-09.jpg" alt="Storyboard 09: Der Mann vom Anfang und seine Freunde prosten in die Linse, Gesichter regungslos." loading="lazy"><figcaption><p class="no">09 · 00:17–00:19 · 2 s</p><p class="what">Der Mann vom Anfang und seine Freunde prosten in die Linse, Gesichter regungslos.</p><p class="how">Ultraweit, Untersicht, Blitz</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-10.jpg" alt="Storyboard 10: Graben von oben, der Kronleuchter dimmt." loading="lazy"><figcaption><p class="no">10 · 00:19–00:21 · 2 s</p><p class="what">Graben von oben, der Kronleuchter dimmt.</p><p class="how">Drohne · im Saal: Musik laut</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-11.jpg" alt="Storyboard 11: Dunkel. Die Tochter hält den Atem an." loading="lazy"><figcaption><p class="no">11 · 00:21–00:23 · 2 s</p><p class="what">Dunkel. Die Tochter hält den Atem an.</p><p class="how">Weitwinkel ganz nah · Musik laut</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-12.jpg" alt="Storyboard 12: Posaune: Das Thema setzt ein." loading="lazy"><figcaption><p class="no">12 · 00:23–00:24 · 1 s</p><p class="what">Posaune: Das Thema setzt ein.</p><p class="how">Insert · Musik laut</p></figcaption></figure>
         </div>
       </div>
-
-      <div class="phase">
-        <div class="phase-h"><p class="mono gold">19–30</p><h3>Der Saal</h3><p>Dunkel, länger und ruhiger geschnitten. Mitten im Walkürenritt, in 7.1 aus allen Richtungen.</p></div>
-        <div class="shots">
-          <div class="shot"><p class="tc">19–21</p><p class="img"><b>Vorhang.</b> Von der Bühne aus gesehen: Der schwere rote Samt öffnet sich, dahinter der volle, dunkle Saal, die Gesichter nur vom Licht der Bühne getroffen. Die Bühne selbst sehen wir nie.</p><p class="snd">Mit dem Vorhang sind wir mitten im Walkürenritt: voller Orchesterklang aus allen Richtungen des Kinosaals.</p></div>
-          <div class="shot"><p class="tc">21–23</p><p class="img"><b>Volle Loge.</b> Dunkel, frontal, alle Gäste reglos. Die alte Dame legt den Kopf auf die Schulter ihres Mannes.</p><p class="snd">Walkürenritt.</p></div>
-          <div class="shot"><p class="tc">23–24</p><p class="img"><b>Augen.</b> Extremes Close-up der Tochter, das Licht der Bühne spiegelt sich in ihren Augen.</p><p class="snd">Walkürenritt.</p></div>
-          <div class="shot"><p class="tc">24–26</p><p class="img"><b>Dirigent.</b> Aus dem Graben von unten im Gegenlicht, Arme hoch, das Orchester in kleinen Lichtinseln.</p><p class="snd">Das Finale baut sich auf.</p></div>
-          <div class="shot"><p class="tc">26–27</p><p class="img"><b>Logenbrüstung.</b> Der Mann von der Bar lehnt sich vor, die Lässigkeit ist weg, seine Freunde sind still.</p><p class="snd">Walkürenritt.</p></div>
-          <div class="shot"><p class="tc">27–29</p><p class="img"><b>Das Haus steht.</b> Nah und seitlich an einer Reihe entlang: Alle stehen gleichzeitig auf, fast nur Silhouetten und Profile gegen warmes Streiflicht. Keine Totale des Saals.</p><p class="snd">Großes Finale, letzter Schlag, ein Atemzug Stille.</p></div>
-          <div class="shot"><p class="tc">29–30</p><p class="img"><b>Mutter und Tochter.</b> Die Tochter dreht sich um und sieht, dass ihre Mutter weint. Sie nimmt ihre Hand. Schwarz, Leitgedanke.</p><p class="snd">Tosender Applaus von allen Seiten.</p></div>
+      <div class="chapter">
+        <div class="ch-head"><h3>Der Saal</h3><p class="mono gold">00:24–00:36 · 3/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="img/sb-13.jpg" alt="Storyboard 13: Die Tochter überwältigt, die Mutter schaut sie an." loading="lazy"><figcaption><p class="no">13 · 00:24–00:26 · 2 s</p><p class="what">Die Tochter überwältigt, die Mutter schaut sie an.</p><p class="how">Weitwinkel ganz nah, seitlich</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-14.jpg" alt="Storyboard 14: Loge: Alle schauen zur Bühne, die beiden in die Linse. Seine Hand liegt auf ihrer." loading="lazy"><figcaption><p class="no">14 · 00:26–00:28 · 2 s</p><p class="what">Loge: Alle schauen zur Bühne, die beiden in die Linse. Seine Hand liegt auf ihrer.</p><p class="how">Frontal, zentral</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-15.jpg" alt="Storyboard 15: Oberste Galerie: Der Mann vom Anfang, eben noch laut, ganz still. Tränen." loading="lazy"><figcaption><p class="no">15 · 00:28–00:30 · 2 s</p><p class="what">Oberste Galerie: Der Mann vom Anfang, eben noch laut, ganz still. Tränen.</p><p class="how">Weitwinkel ganz nah</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-16.jpg" alt="Storyboard 16: Er blickt in den vollen Saal und entdeckt unten die Tochter." loading="lazy"><figcaption><p class="no">16 · 00:30–00:33 · 3 s</p><p class="what">Er blickt in den vollen Saal und entdeckt unten die Tochter.</p><p class="how">Split-Diopter</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-17.jpg" alt="Storyboard 17: Sie sieht ihn, winkt verstohlen nach oben. Die Mutter nickt mit." loading="lazy"><figcaption><p class="no">17 · 00:33–00:35 · 2 s</p><p class="what">Sie sieht ihn, winkt verstohlen nach oben. Die Mutter nickt mit.</p><p class="how">Weitwinkel ganz nah</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-18.jpg" alt="Storyboard 18: Pauke, letzter Schlag." loading="lazy"><figcaption><p class="no">18 · 00:35–00:36 · 1 s</p><p class="what">Pauke, letzter Schlag.</p><p class="how">Insert · Schlussakkord</p></figcaption></figure>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="ch-head"><h3>Ausklang</h3><p class="mono gold">00:36–00:45 · 4/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="img/sb-19.jpg" alt="Storyboard 19: Ertappt wischt er die Träne weg, lacht und winkt zurück." loading="lazy"><figcaption><p class="no">19 · 00:36–00:38 · 2 s</p><p class="what">Ertappt wischt er die Träne weg, lacht und winkt zurück.</p><p class="how">Weitwinkel ganz nah · Akkord</p></figcaption></figure>
+          <figure class="frame"><img src="img/sb-20.jpg" alt="Storyboard 20: Der Akkord klingt aus. Die Mutter sieht ihr Kind an und weint, die Tochter nimmt ihre Hand." loading="lazy"><figcaption><p class="no">20 · 00:38–00:43 · 5 s</p><p class="what">Der Akkord klingt aus. Die Mutter sieht ihr Kind an und weint, die Tochter nimmt ihre Hand.</p><p class="how">Ruhige Handkamera · Ausklang</p></figcaption></figure>
+          <figure class="frame"><div class="black"><span>„Bayerische Staatsoper.<br>Ein Haus für alle.“</span></div><figcaption><p class="no">Ende · 00:43–00:45 · 2 s</p><p class="what">Schwarz, Leitgedanke.</p><p class="how">Stille</p></figcaption></figure>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="wide-img">
-    <img src="img/st-buzzcut.jpg" alt="Die Frau mit Buzzcut im dunklen Saal, eine Träne auf der Wange (Moodstill)">
-    <div class="cap pad"><div class="inner"><h2>Alle fühlen<br>dasselbe</h2><p class="mono">Die Bühne bleibt außerhalb des Bildes</p></div></div>
-  </div>
-
-  <section class="block pad" id="figuren">
+  <section class="block pad" id="shotlist">
     <div class="inner">
-      <div class="kick"><p class="mono gold">Figuren</p><p class="mono">Cast</p></div>
-      <div class="cast">
-        <div class="person">
-          <p class="mono gold">Geschichte 1</p>
-          <h3>Mutter &amp; Tochter</h3>
-          <ul>
-            <li>Mutter, 40, steckt der Tochter vor dem Spiegel die letzte Haarnadel fest.</li>
-            <li>Tochter, um die 19, Samtkleid, Krönchen und weiße Sneaker.</li>
-            <li>Am Ende sieht die Tochter, dass ihre Mutter weint, und nimmt ihre Hand.</li>
-          </ul>
-        </div>
-        <div class="person">
-          <p class="mono gold">Geschichte 2</p>
-          <h3>Das ältere Paar</h3>
-          <ul>
-            <li>Sie: silberner Bob, schwarze Sonnenbrille, skulpturale Robe.</li>
-            <li>Er bindet die Fliege, sie zieht sie gerade.</li>
-            <li>In der Loge legt sie den Kopf auf seine Schulter.</li>
-          </ul>
-        </div>
-        <div class="person">
-          <p class="mono gold">Cast</p>
-          <h3>Die Freunde</h3>
-          <ul>
-            <li>Eine edgy Gruppe um die 30, vier Personen.</li>
-            <li>Der Mann mit rasiertem Kopf, die Frau mit Buzzcut im Ledertrench über dem Silberkleid.</li>
-            <li>An der Bar laut und lässig, in der Loge still.</li>
-          </ul>
-        </div>
+      <div class="kick"><p class="mono gold">Shotlist</p><p class="mono">Shots 01–20</p></div>
+      <div class="tablewrap">
+        <table class="shotlist">
+          <thead><tr><th>Nr.</th><th>Timecode</th><th>Bild</th><th>Ort</th></tr></thead>
+          <tbody><tr><td class="n">01</td><td class="t">00:00–00:04</td><td>Hinter dem Mann im Daunenmantel, Tickets, Freitreppe</td><td class="o">Max-Joseph-Platz</td></tr><tr><td class="n">02</td><td class="t">00:04–00:05</td><td>Oboe</td><td class="o">Graben</td></tr><tr><td class="n">03</td><td class="t">00:05–00:07</td><td>Altes Paar frontal, Blitz</td><td class="o">Freitreppe</td></tr><tr><td class="n">04</td><td class="t">00:07–00:09</td><td>Einlass von innen</td><td class="o">Eingang</td></tr><tr><td class="n">05</td><td class="t">00:09–00:10</td><td>Highheels im Gedränge</td><td class="o">Foyer</td></tr><tr><td class="n">06</td><td class="t">00:10–00:12</td><td>Garderobe, Topshot</td><td class="o">Garderobe</td></tr><tr><td class="n">07</td><td class="t">00:12–00:15</td><td>Lippenstift am Spiegel</td><td class="o">Damentoilette</td></tr><tr><td class="n">08</td><td class="t">00:15–00:17</td><td>Mantel im Säulenfoyer, Tableau</td><td class="o">Säulenfoyer</td></tr><tr><td class="n">09</td><td class="t">00:17–00:19</td><td>Freunde prosten in die Linse, Blitz</td><td class="o">Bar</td></tr><tr><td class="n">10</td><td class="t">00:19–00:21</td><td>Graben von oben, Kronleuchter dimmt</td><td class="o">Saal</td></tr><tr><td class="n">11</td><td class="t">00:21–00:23</td><td>Tochter hält den Atem an</td><td class="o">1. Rang</td></tr><tr><td class="n">12</td><td class="t">00:23–00:24</td><td>Posaune, Thema setzt ein</td><td class="o">Graben</td></tr><tr><td class="n">13</td><td class="t">00:24–00:26</td><td>Tochter überwältigt</td><td class="o">1. Rang</td></tr><tr><td class="n">14</td><td class="t">00:26–00:28</td><td>Altes Paar in der Loge</td><td class="o">Loge</td></tr><tr><td class="n">15</td><td class="t">00:28–00:30</td><td>Mann auf der Galerie, Tränen</td><td class="o">Galerie</td></tr><tr><td class="n">16</td><td class="t">00:30–00:33</td><td>Er entdeckt die Tochter, Split-Diopter</td><td class="o">Galerie, 1. Rang</td></tr><tr><td class="n">17</td><td class="t">00:33–00:35</td><td>Tochter winkt nach oben</td><td class="o">1. Rang</td></tr><tr><td class="n">18</td><td class="t">00:35–00:36</td><td>Pauke, letzter Schlag</td><td class="o">Graben</td></tr><tr><td class="n">19</td><td class="t">00:36–00:38</td><td>Mann winkt zurück</td><td class="o">Galerie</td></tr><tr><td class="n">20</td><td class="t">00:38–00:43</td><td>Mutter weint, Tochter nimmt ihre Hand</td><td class="o">1. Rang</td></tr><tr><td class="n">Ende</td><td class="t">00:43–00:45</td><td>Schwarz, Leitgedanke</td><td class="o">–</td></tr></tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="block pad" id="lang">
+  <section class="block pad" id="fragen">
     <div class="inner">
-      <div class="kick"><p class="mono gold">Langversion · 1:30 Minuten</p><p class="mono">Drei Teile</p></div>
-      <div class="two" style="margin-bottom:48px">
-        <h2>Wer sich im Foyer streift, findet sich im Saal wieder</h2>
-        <p class="lead">Die Langversion lässt die Wege der Figuren sich im Haus kreuzen. Alles spielt in der Oper selbst: auf der Piazza vor dem Haus, im Foyer, an der Bar und vor den Spiegeln, wo sich alle die letzten Minuten fertig machen. Dazu kommt die Kamerafahrt durch die Logenwände. Und das Zusammenkommen: Wer sich im Foyer nur gestreift hat, findet sich am Ende im Saal mit einem Blick wieder.</p>
-      </div>
-
-      <details class="part" open>
-        <summary><p class="mono gold">00:00–00:24</p><h3>Teil 1 · Die Piazza<span class="sub">Kein Score, nur Sounddesign, etwas lauter als normal. Die Gäste kommen an, die Figuren streifen sich zum ersten Mal.</span></h3><span class="tog" aria-hidden="true">+</span></summary>
-        <div class="shots">
-          <div class="shot"><p class="tc">00–04</p><p class="img"><b>Außen.</b> Symmetrische Totale, das Haus leuchtet, die Piazza vor dem Nationaltheater füllt sich von allen Seiten. Die Kamera steht.</p><p class="snd">Schritte auf Pflaster, Stimmen von allen Seiten.</p></div>
-          <div class="shot"><p class="tc">04–07</p><p class="img"><b>Treppe.</b> Extreme Untersicht. Das alte Paar steht still im Strom der Gäste, sie schaut in die Kamera.</p><p class="snd">Absätze auf Stein, nah und etwas zu laut.</p></div>
-          <div class="shot"><p class="tc">07–09</p><p class="img"><b>Schuhe.</b> Schnorchelobjektiv auf Bodenhöhe zwischen Lackpumps, Oxfords und einem Paar weißer Sneaker unter einem Samtsaum.</p><p class="snd">Jeder Schritt einzeln.</p></div>
-          <div class="shot"><p class="tc">09–12</p><p class="img"><b>Einlass.</b> Weitwinkel von unten unter dem Kugellüster. Die Mutter reicht zwei Karten, die Tochter legt den Kopf in den Nacken.</p><p class="snd">Gemurmel unter der hohen Decke, Kartenabriss.</p></div>
-          <div class="shot"><p class="tc">12–15</p><p class="img"><b>Garderobe.</b> Senkrecht von oben auf den Tresen: Hände, Mäntel, Messingmarken.</p><p class="snd">Garderobenmarken klacken auf den Tresen.</p></div>
-          <div class="shot"><p class="tc">15–19</p><p class="img"><b>Säulenfoyer.</b> Frontal zwischen zwei Säulen nimmt er ihr den Mantel ab, darunter die Robe. Die Tochter steht ein paar Meter weiter und starrt.</p><p class="snd">Highheels auf Marmor, Gemurmel im Saal nebenan.</p></div>
-          <div class="shot"><p class="tc">19–24</p><p class="img"><b>Bar.</b> Handkamera in der Freundesgruppe, Lachen, Gläser. Die Kamera fährt auf dem Silbertablett über die Köpfe und stellt ein Glas ab.</p><p class="snd">Gläser stoßen an, das Glas setzt hart auf.</p></div>
-        </div>
-      </details>
-
-      <details class="part">
-        <summary><p class="mono gold">00:24–00:52</p><h3>Teil 2 · Fertigmachen<span class="sub">Weiter nur Sounddesign. Vor den Spiegeln im Haus die letzten Handgriffe, jede Figur in einem eigenen, stillen Bild, bis der Gong ruft.</span></h3><span class="tog" aria-hidden="true">+</span></summary>
-        <div class="shots">
-          <div class="shot"><p class="tc">24–28</p><p class="img"><b>Spiegel im Foyer.</b> Die alte Dame zieht vor dem großen Spiegel den roten Lippenstift nach. Hinter ihr im Spiegel strömen die Gäste vorbei.</p><p class="snd">Die Lippenstiftkappe klickt, Gemurmel im Foyer.</p></div>
-          <div class="shot"><p class="tc">28–31</p><p class="img"><b>Die Fliege.</b> Ihr Mann bindet die Fliege, zum dritten Mal. Sie tritt hinter ihn und zieht sie gerade, ohne ein Wort. Frontal durch den Spiegel.</p><p class="snd">Seide reibt auf Seide, ein kurzes Ausatmen.</p></div>
-          <div class="shot"><p class="tc">31–35</p><p class="img"><b>Das Krönchen.</b> Die Tochter richtet vor dem Spiegel ihr Krönchen, die Mutter steckt eine letzte Haarnadel fest. Ihr Blick fällt auf die Sneaker. Sie sagt nichts und lächelt.</p><p class="snd">Haarnadeln klicken, ein leises Lachen.</p></div>
-          <div class="shot"><p class="tc">35–39</p><p class="img"><b>Die Freunde vor dem Spiegel.</b> Im Waschraum der Oper stehen alle vier frontal nebeneinander vor dem langen Spiegel, wie auf dem Castingbild. Die Frau mit Buzzcut legt die Creolen an und zieht den Ledertrench über das Silberkleid.</p><p class="snd">Ein Wasserhahn, Leder knarzt.</p></div>
-          <div class="shot"><p class="tc">39–43</p><p class="img"><b>Letzte Handgriffe.</b> Im Takt geschnitten: ein Manschettenknopf, ein Saum glattgestrichen, ein Stoß Parfum, eine Wimper von der Wange gewischt.</p><p class="snd">Jedes Geräusch einzeln, nah und etwas zu laut.</p></div>
-          <div class="shot"><p class="tc">43–46</p><p class="img"><b>Begegnung an der Bar.</b> Der alte Herr will zwei Gläser holen, der Mann mit rasiertem Kopf rückt zur Seite und lässt ihn vor. Ein kurzer Blick zwischen beiden, mehr nicht.</p><p class="snd">Bar-Gemurmel, Gläser.</p></div>
-          <div class="shot"><p class="tc">46–49</p><p class="img"><b>Ein letzter Blick.</b> Im Spiegel sieht die alte Dame hinter sich die Tochter. Sie schaut über die Sonnenbrille zurück und nickt ihr kaum merklich zu.</p><p class="snd">Die Stimmen im Foyer werden leiser.</p></div>
-          <div class="shot"><p class="tc">49–52</p><p class="img"><b>Gong.</b> Eine Cellistin in Schwarz schiebt sich mit ihrem Koffer durchs Foyer, jemand macht ihr Platz. Alle stellen gleichzeitig die Gläser ab.</p><p class="snd">Gong. Gläser auf Marmor.</p></div>
-        </div>
-      </details>
-
-      <details class="part">
-        <summary><p class="mono gold">00:52–01:24</p><h3>Teil 3 · Der Saal<span class="sub">Dunkel, die Kamera wird ruhig. Die Fahrt durch die Logen trägt den Mittelteil.</span></h3><span class="tog" aria-hidden="true">+</span></summary>
-        <div class="shots">
-          <div class="shot"><p class="tc">52–54</p><p class="img"><b>Orchestergraben.</b> Senkrecht von oben, die Cellistin setzt sich, die Bögen heben sich.</p><p class="snd">Das Orchester stimmt ein: die Oboe gibt den Ton, Streicher, Blech und Pauke durcheinander.</p></div>
-          <div class="shot"><p class="tc">54–56</p><p class="img"><b>Bögen.</b> Schnorchelobjektiv dicht über den Saiten, oben schneidet die Hand des Dirigenten ins Bild.</p><p class="snd">Ein Cello stimmt nach, dann Stille.</p></div>
-          <div class="shot"><p class="tc">56–58</p><p class="img"><b>Kronleuchter.</b> Von unten: Der große Kronleuchter wird langsam gedimmt, Licht um Licht, bis nur noch die Gesichter in den Rängen schimmern.</p><p class="snd">Stille. Nur das Rascheln im Saal.</p></div>
-          <div class="shot"><p class="tc">58–60</p><p class="img"><b>Vorhang.</b> Von der Bühne aus gesehen: Der schwere rote Samt öffnet sich, dahinter der volle, dunkle Saal, die Gesichter nur vom Licht der Bühne getroffen. Die Bühne selbst sehen wir nie.</p><p class="snd">Mit dem Vorhang sind wir mitten im Walkürenritt: voller Orchesterklang aus allen Richtungen des Kinosaals.</p></div>
-          <div class="shot"><p class="tc">60–70</p><p class="img"><b>Fahrt durch die Logen.</b> Eine seitliche Fahrt auf Augenhöhe, ohne sichtbaren Schnitt durch zwei Trennwände. Loge A: die Freunde, der Mann lehnt sich nach vorn. Loge B: das alte Paar, sie legt den Kopf auf seine Schulter. Loge C: fremde Gäste, eine Frau dirigiert mit zwei Fingern auf der Armlehne.</p><p class="snd">Walkürenritt, der Raumklang wechselt mit jeder Loge.</p></div>
-          <div class="shot"><p class="tc">70–73</p><p class="img"><b>Parkett.</b> Extremes Close-up der Augen der Tochter. Gegenschnitt: Die Mutter schaut nicht nach vorn, sondern ihre Tochter an.</p><p class="snd">Walkürenritt.</p></div>
-          <div class="shot"><p class="tc">73–77</p><p class="img"><b>Dirigent.</b> Aus dem Graben von unten im Gegenlicht. Dazwischen im Takt halbe Sekunden: die Gesichter aus dem Foyer, eins nach dem anderen.</p><p class="snd">Das Finale baut sich auf.</p></div>
-          <div class="shot"><p class="tc">77–80</p><p class="img"><b>Das Haus steht.</b> Nah und seitlich an einer Reihe entlang: Alle stehen gleichzeitig auf, fast nur Silhouetten und Profile gegen warmes Streiflicht. Keine Totale des Saals.</p><p class="snd">Großes Finale, letzter Schlag, ein Atemzug Stille.</p></div>
-          <div class="shot"><p class="tc">80–84</p><p class="img"><b>Die Blicke.</b> Von Loge zu Loge sehen sich der alte Herr und der Mann von der Bar an und nicken. Die alte Dame schaut hinunter ins Parkett zur Tochter. Die Tochter dreht sich zu ihrer Mutter, sieht, dass sie weint, und nimmt ihre Hand.</p><p class="snd">Tosender Applaus von allen Seiten.</p></div>
-        </div>
-      </details>
-
-      <div class="end-row"><p class="mono gold">01:24–01:30</p><p>Ende. Der Applaus füllt den Kinosaal. Schwarz. „Bayerische Staatsoper. Ein Haus für alle.“ Darunter Spielplan und Karten.</p></div>
-    </div>
-  </section>
-
-  <div class="wide-img">
-    <img src="img/mf-mutter.jpg" alt="Mutter und Tochter im dunklen Saal (Moodstill)">
-    <div class="cap pad"><div class="inner"><h2>Ein Dreh,<br>zwei Fassungen</h2><p class="mono">30 Sek. · 1:30 Min. · 16:9 · 9:16</p></div></div>
-  </div>
-
-  <section class="block pad" id="produktion">
-    <div class="inner">
-      <div class="kick"><p class="mono gold">Dreh, Musik und Schnitt</p><p class="mono">Produktion</p></div>
-      <div class="prod">
-        <div><h3>Fassungen</h3><p>Beide Fassungen kommen aus einem Dreh: 30 Sekunden fürs Kino, 1:30 Minuten als Langversion, dazu Cut-downs in 16:9 und 9:16.</p></div>
-        <div><h3>Schnittrhythmus</h3><p>Vor dem Saal kurz und auf den Takt geschnitten, viele Einstellungen unter zwei Sekunden. Im Saal länger und ruhiger, damit die Gesichter wirken. Die Stille nach dem letzten Ton bleibt stehen.</p></div>
-        <div><h3>Kamera</h3><p>Handkamera nur im Foyer und an der Bar. Sonst steht die Kamera oder fährt kontrolliert: Weitwinkel aus Untersicht, Vogelperspektive auf Garderobe und Graben, Schnorchelobjektiv für Schuhe und Saiten.</p></div>
-        <div><h3>Logenfahrt</h3><p>Drei gedrehte Teilstücke mit gleicher Höhe, Blickachse und Geschwindigkeit. Die Wandübergänge entstehen in der Postproduktion aus Clean Plates und vermessener Wandgeometrie. Vor dem Hauptdreh testen wir einen Übergang.</p></div>
-        <div><h3>Musik</h3><p>Bis sich der Vorhang öffnet, reines Sounddesign, etwas lauter als normal. Ab dann eine Aufnahme des Walkürenritts mit dem Staatsorchester, mitten im Stück eingestiegen, in 7.1 aus allen Richtungen bis zum Finale und zum Applaus. Für 30 Sekunden und 1:30 Minuten je ein eigener Schnitt der Partitur. „Die Walküre“ wurde 1870 im Nationaltheater uraufgeführt.</p></div>
-        <div><h3>Licht im Saal</h3><p>Dunkel, die Gesichter nur vom Licht der Bühne getroffen, das außerhalb des Bildes bleibt. Im Saal nur Close-ups, Porträts und Silhouetten, keine Totalen mit Hunderten Menschen.</p></div>
-        <div><h3>Drehtage</h3><p>30-Sekunden-Fassung: ein Drehtag während einer Abendvorstellung plus Saal-Tableaus mit Komparsen. Die Langversion braucht zusätzlich einen Tag im Haus für die Spiegelszenen im Foyer und im Waschraum sowie die Logenfahrt.</p></div>
+      <div class="kick"><p class="mono gold">Offene Fragen</p><p class="mono">An die Bayerische Staatsoper</p></div>
+      <div class="qs">
+        <div class="q"><h3>Gewerke und Fundus</h3><ul><li>Wäre es möglich, unsere Heads of Department mit euren Teams für Licht, Ausstattung und Kostüm in Kontakt zu bringen? So könnten wir gemeinsam schauen, wo eine Zusammenarbeit sinnvoll wäre und welche Kostüme, Requisiten oder Bühnenelemente aus eurem Fundus für den Film infrage kämen.</li></ul></div>
+        <div class="q"><h3>Maske, Haare und Styling</h3><ul><li>Wäre es grundsätzlich denkbar, dass uns jemand aus eurem Team in der Vorbereitung oder beim Dreh unterstützt?</li></ul></div>
+        <div class="q"><h3>Lichttechnik und Betreuung am Set</h3><ul><li>Gäbe es Lichttechnik im Haus, die wir für den Dreh gegebenenfalls nutzen könnten?</li><li>Hätte euer Beleuchtungsteam Kapazitäten, uns beim Aufbau oder während des Drehs zu unterstützen?</li><li>Könnte uns am Set jemand aus eurem Technikteam als Ansprechperson zur Seite stehen?</li></ul></div>
+        <div class="q"><h3>Besetzung und Komparserie</h3><ul><li>Wäre es denkbar, Mitarbeitende oder Künstler:innen aus eurem Haus als Kompars:innen oder für kleinere Rollen einzubinden?</li><li>Könntet ihr uns gegebenenfalls auch bei der Suche nach weiteren Kompars:innen unterstützen?</li><li>Wären Opernkarten als Dankeschön für Mitwirkende eine Option?</li></ul></div>
+        <div class="q"><h3>Musik, Sounddesign und Mischung</h3><ul><li>Der Intendant hat sich für den Spot den „Ritt der Walküren“ gewünscht. Gibt es bei euch eine Aufnahme, die für den Film infrage käme?</li><li>Wie könnten wir die Nutzungsrechte für Kino und Social Media klären?</li><li>Hätte euer Team grundsätzlich Kapazitäten, das Sounddesign und die finale Tonmischung zu übernehmen? Wäre in dem Fall auch eine 5.1-Kinomischung möglich?</li></ul></div>
+        <div class="q"><h3>Recce und Kameratest</h3><ul><li>Wann könnten wir mit unserer Regie für eine Motivbesichtigung und einen kurzen Kameratest bei euch vorbeikommen?</li></ul></div>
       </div>
     </div>
   </section>
@@ -399,15 +314,15 @@ footer .inner { display: flex; justify-content: space-between; gap: 16px; flex-w
     <div class="inner">
       <p class="mono gold">Schwarz. Leitgedanke.</p>
       <h2 style="margin-top:18px">Bayerische Staatsoper.<br>Ein Haus für alle.</h2>
-      <p class="claimline">Haus der Begegnung · Kinospot</p>
+      <p class="claimline">Haus der Begegnung · Kinospot 45 Sek.</p>
     </div>
   </section>
 </main>
 
 <footer class="pad">
   <div class="inner">
-    <span>IVORY creative studio · Konzept für die Bayerische Staatsoper · November 2026</span>
-    <span>Alle Bilder: Moodstills, keine Aufnahmen der Staatsoper</span>
+    <span>IVORY creative studio · Konzept für die Bayerische Staatsoper · Stand 30.11.2026</span>
+    <span>Storyboard-Bilder und Moodstills sind Entwürfe, keine Aufnahmen der Staatsoper</span>
   </div>
 </footer>
 
