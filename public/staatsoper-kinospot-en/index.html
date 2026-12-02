@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Haus der Begegnung · English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Stil C "Bühne frei": randlose Bilder, Samtrot, Plakatschrift, Timecodes */
+:root {
+  --bg: #140809;
+  --bg-2: #1E0D0F;
+  --line: rgba(212,175,106,0.28);
+  --gold: #D4AF6A;
+  --ivory: #F5ECDD;
+  --body: #C9B9A8;
+  --mute: #8F7F72;
+  --poster: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --text: 'Inter', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--body); font-family: var(--text); font-size: 17px; line-height: 1.6; }
+.pad { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 1280px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--poster); font-weight: 400; text-transform: uppercase; color: var(--ivory); margin: 0; text-wrap: balance; letter-spacing: 0.005em; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+.gold { color: var(--gold); }
+a { color: var(--gold); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Header */
+.top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding-top: max(24px, env(safe-area-inset-top, 0px)); }
+.top .inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ivory); font-size: 14px; letter-spacing: 0.1em; white-space: nowrap; }
+.brand img { height: 20px; width: auto; display: block; }
+.top .mono { color: var(--ivory); }
+
+/* Hero */
+.hero { position: relative; min-height: 720px; height: 92vh; max-height: 980px; overflow: hidden; display: flex; align-items: flex-end; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; filter: brightness(.68) saturate(.95); animation: push 2600ms cubic-bezier(.2,.6,.2,1) both; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, rgba(20,8,9,.25) 55%, rgba(20,8,9,.6) 100%); }
+.hero .inner { position: relative; z-index: 2; width: 100%; padding-bottom: 56px; display: flex; flex-direction: column; gap: 14px; }
+.hero h1 { font-size: clamp(64px, 13vw, 210px); line-height: .86; }
+.hero .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; border-top: 1px solid rgba(212,175,106,.5); padding-top: 20px; }
+.hero .claim { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.3; color: var(--ivory); }
+@keyframes push { from { transform: scale(1.06); } }
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(20,8,9,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav .inner { display: flex; gap: 28px; overflow-x: auto; padding-block: 14px; scrollbar-width: none; }
+.nav a { color: var(--body); text-decoration: none; white-space: nowrap; }
+.nav a:hover { color: var(--ivory); }
+
+/* Sections */
+section.block { padding-block: 104px 0; }
+.kick { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--gold); padding-top: 14px; margin-bottom: 40px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.two h2 { font-size: clamp(40px, 5vw, 68px); line-height: .98; }
+.lead { font-size: 20px; line-height: 1.65; color: var(--ivory); max-width: 62ch; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+.pillars > div { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pillars p:not(.mono) { font-size: 15.5px; }
+.rule { margin-top: 40px; padding: 22px 26px; background: var(--bg-2); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.rule p:not(.mono) { color: var(--ivory); font-size: 15.5px; margin-top: 6px; }
+
+/* Moodfilm */
+.film { position: relative; aspect-ratio: 992 / 432; max-width: 100%; background: #000; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); }
+.film video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.film .ph { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 24px; }
+.film .ph .big { font-family: var(--poster); font-size: clamp(28px, 4vw, 52px); color: var(--ivory); text-transform: uppercase; line-height: 1; }
+.film-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px; color: var(--mute); font-size: 14px; }
+
+/* Moods */
+.moods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 14px; }
+.mood { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.mood img { width: 100%; aspect-ratio: 992 / 432; object-fit: cover; display: block; background: #000; }
+.mood figcaption { display: flex; flex-direction: column; gap: 4px; }
+.mood p:not(.mono) { color: var(--ivory); font-size: 15px; line-height: 1.45; }
+
+/* Script table */
+.phase { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; margin-top: 56px; }
+.phase:first-of-type { margin-top: 0; }
+.phase-h { position: sticky; top: 72px; align-self: start; display: flex; flex-direction: column; gap: 10px; }
+.phase-h h3 { font-size: 44px; line-height: .95; }
+.phase-h p:not(.mono) { font-size: 14.5px; color: var(--mute); }
+.shots { border-top: 1px solid var(--line); }
+.shot { display: grid; grid-template-columns: 92px minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.shot .tc { font-family: var(--mono); font-size: 14px; color: var(--gold); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.shot .img { color: var(--ivory); font-size: 16px; }
+.shot .img b { font-weight: 600; }
+.shot .snd { font-size: 14.5px; color: var(--body); }
+.shot .snd::before { content: "Ton"; display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 2px; }
+.shot.cut { background: linear-gradient(90deg, rgba(212,175,106,.12), rgba(212,175,106,0)); }
+.shot.cut .snd { color: var(--ivory); }
+.shot.cut .snd::before { content: "Ton · Musik setzt ein"; color: var(--gold); }
+
+.wide-img { margin-top: 104px; position: relative; height: 520px; overflow: hidden; }
+.wide-img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.55); }
+.wide-img .cap { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 36px; }
+.wide-img .cap .inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.wide-img h2 { font-size: clamp(36px, 6vw, 88px); line-height: .9; }
+
+/* Long version */
+details.part { border-top: 1px solid var(--line); }
+details.part:last-of-type { border-bottom: 1px solid var(--line); }
+details.part summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 160px minmax(0, 1fr) 32px; gap: 24px; align-items: baseline; padding: 24px 0; }
+details.part summary::-webkit-details-marker { display: none; }
+details.part summary h3 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
+details.part summary .sub { display: block; font-family: var(--text); text-transform: none; font-size: 15.5px; color: var(--body); margin-top: 8px; letter-spacing: 0; }
+details.part summary .tog { font-family: var(--mono); color: var(--gold); font-size: 22px; text-align: right; }
+details.part[open] summary .tog { transform: rotate(45deg); }
+details.part .shots { margin-bottom: 32px; }
+.end-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); color: var(--ivory); }
+
+/* Cast */
+.cast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.person { border-top: 2px solid var(--gold); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.person h3 { font-size: 34px; line-height: 1; }
+.person ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.person li { font-size: 15px; padding-left: 16px; position: relative; }
+.person li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 1px; background: var(--gold); }
+
+/* Production */
+.prod { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.prod > div { border-top: 1px solid var(--line); padding: 22px 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.prod h3 { font-size: 26px; line-height: 1; }
+.prod p:not(.mono) { font-size: 15.5px; }
+
+/* Endcard */
+.endcard { margin-top: 120px; padding-block: 120px; background: #000; text-align: left; }
+.endcard h2 { font-size: clamp(40px, 7vw, 108px); line-height: .9; }
+.endcard p.claimline { margin-top: 24px; font-size: clamp(20px, 2.4vw, 30px); color: var(--ivory); }
+footer { padding-block: 28px 40px; color: var(--mute); font-size: 13px; }
+footer .inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .two { grid-template-columns: 1fr; gap: 28px; }
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase { grid-template-columns: 1fr; gap: 20px; }
+  .phase-h { position: static; }
+  .cast { grid-template-columns: 1fr; }
+  .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  section.block { padding-block: 72px 0; }
+  .pillars, .rule, .prod { grid-template-columns: 1fr; }
+  .shot { grid-template-columns: 64px minmax(0, 1fr); }
+  .shot .snd { grid-column: 2; }
+  details.part summary, .end-row { grid-template-columns: 1fr 28px; }
+  details.part summary .mono { grid-column: 1 / -1; }
+  .end-row { grid-template-columns: 1fr; }
+  .hero { min-height: 600px; height: 86vh; }
+  .wide-img { height: 360px; }
+  .moods { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .hero > img { animation: none; } html { scroll-behavior: auto; } }
+
+/* Storyboard */
+.chapter { margin-top: 72px; }
+.chapter:first-of-type { margin-top: 0; }
+.ch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; }
+.ch-head h3 { font-size: clamp(34px, 4vw, 52px); line-height: .95; }
+.frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 18px; }
+.frame { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.frame img, .frame .black { width: 100%; aspect-ratio: 785 / 331; object-fit: cover; display: block; background: #000; }
+.frame .black { display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; border: 1px solid var(--line); }
+.frame .black span { font-family: var(--poster); text-transform: uppercase; color: var(--ivory); font-size: clamp(18px, 2vw, 26px); line-height: 1.05; }
+.frame figcaption { display: flex; flex-direction: column; gap: 5px; }
+.frame .no { font-family: var(--mono); font-size: 13px; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.frame .what { color: var(--ivory); font-size: 15.5px; line-height: 1.45; }
+.frame .how { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--mute); }
+
+/* Shotlist */
+.tablewrap { overflow-x: auto; border-top: 1px solid var(--line); }
+table.shotlist { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+table.shotlist th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); padding: 12px 14px 10px 0; border-bottom: 1px solid var(--line); }
+table.shotlist td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); color: var(--ivory); vertical-align: top; }
+table.shotlist td.n, table.shotlist td.t { font-family: var(--mono); font-size: 13.5px; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.shotlist td.o { color: var(--body); }
+
+/* Questions */
+.qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; counter-reset: q; }
+.q { border-top: 1px solid var(--line); padding: 24px 0 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.q h3 { font-size: 28px; line-height: 1; }
+.q ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.q li { font-size: 15.5px; line-height: 1.55; padding-left: 18px; position: relative; color: var(--ivory); }
+.q li::before { content: ""; position: absolute; left: 0; top: .78em; width: 8px; height: 1px; background: var(--gold); }
+@media (max-width: 960px) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qs { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .frames { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top pad">
+  <div class="inner">
+    <p class="mono">Bavarian State Opera · Cinema spot</p>
+    <div class="brand"><img src="../staatsoper-kinospot/img/ivory-logo.png" alt="IVORY"><span>creative studio</span></div>
+  </div>
+</header>
+
+<div class="hero pad">
+  <img src="../staatsoper-kinospot/img/st-nacht-2.jpg" alt="The elderly couple on the steps of the Nationaltheater at night, guests streaming past (mood still)">
+  <div class="inner">
+    <p class="mono gold">TC 00:00:00:00 — 00:00:45:00 · Cinema</p>
+    <h1>Haus der<br>Begegnung</h1>
+    <div class="row">
+      <p class="claim">“Bavarian State Opera. A house for everyone.”</p>
+      <p class="mono">Cinema spot 45 sec. · Storyboard</p>
+    </div>
+  </div>
+</div>
+
+<nav class="nav pad" aria-label="Chapters">
+  <div class="inner mono">
+    <a href="#idee">Idea</a>
+    <a href="#storyboard">Storyboard</a>
+    <a href="#shotlist">Shotlist</a>
+    <a href="#fragen">Open questions</a>
+  </div>
+</nav>
+
+<main>
+  <section class="block pad" id="idee">
+    <div class="inner">
+      <div class="kick"><p class="mono gold">The idea</p><p class="mono">45 sec.</p></div>
+      <div class="two">
+        <h2>Before the curtain rises, the stage belongs to the audience.</h2>
+        <p class="lead">The spot tells the story of an evening at the Bavarian State Opera, from Max-Joseph-Platz through the cloakroom and foyer into the auditorium, where two thousand strangers share one room for a few hours. The edit jumps from moment to moment on the beat of the music, loud, raw and lit by hard flash, while every single frame is as strictly composed and flawlessly lit as a luxury campaign from Paris or New York.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pad" id="storyboard">
+    <div class="inner">
+      <div class="kick"><p class="mono gold">Storyboard · Cinema spot 45 sec.</p><p class="mono">In film order</p></div>
+      <div class="chapter">
+        <div class="ch-head"><h3>Arrival</h3><p class="mono gold">00:00–00:12 · 1/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-01.jpg" alt="Storyboard 01: Close behind the man in the puffer coat. He walks out of frame, revealing mother and daughter." loading="lazy"><figcaption><p class="no">01 · 00:00–00:04 · 4 s</p><p class="what">Close behind the man in the puffer coat. He walks out of frame, revealing mother and daughter.</p><p class="how">Handheld · music quiet</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-02.jpg" alt="Storyboard 02: Oboe." loading="lazy"><figcaption><p class="no">02 · 00:04–00:05 · 1 s</p><p class="what">Oboe.</p><p class="how">Insert, diopter · music quiet</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-03.jpg" alt="Storyboard 03: The elderly couple stands motionless, looking into the lens. Guests blur past." loading="lazy"><figcaption><p class="no">03 · 00:05–00:07 · 2 s</p><p class="what">The elderly couple stands motionless, looking into the lens. Guests blur past.</p><p class="how">Ultra-wide, flash, long exposure</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-04.jpg" alt="Storyboard 04: From inside: the mother hands over the tickets, the daughter sees the house for the first time." loading="lazy"><figcaption><p class="no">04 · 00:07–00:09 · 2 s</p><p class="what">From inside: the mother hands over the tickets, the daughter sees the house for the first time.</p><p class="how">Handheld, VHS</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-05.jpg" alt="Storyboard 05: High heels in the crowd." loading="lazy"><figcaption><p class="no">05 · 00:09–00:10 · 1 s</p><p class="what">High heels in the crowd.</p><p class="how">Handheld at floor level, VHS</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-06.jpg" alt="Storyboard 06: Straight down from above: a mountain of coats, hands with cloakroom tokens from every side." loading="lazy"><figcaption><p class="no">06 · 00:10–00:12 · 2 s</p><p class="what">Straight down from above: a mountain of coats, hands with cloakroom tokens from every side.</p><p class="how">Top shot from a crane arm, flash</p></figcaption></figure>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="ch-head"><h3>Before the curtain</h3><p class="mono gold">00:12–00:24 · 2/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-07.jpg" alt="Storyboard 07: At the mirror, the daughter fixes her mother’s lipstick." loading="lazy"><figcaption><p class="no">07 · 00:12–00:15 · 3 s</p><p class="what">At the mirror, the daughter fixes her mother’s lipstick.</p><p class="how">Wide angle in the mirror · music quiet</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-08.jpg" alt="Storyboard 08: Tableau: he takes her coat as he has for fifty years. Everyone stands still." loading="lazy"><figcaption><p class="no">08 · 00:15–00:17 · 2 s</p><p class="what">Tableau: he takes her coat as he has for fifty years. Everyone stands still.</p><p class="how">Ultra-wide, centred, flash</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-09.jpg" alt="Storyboard 09: The man from the opening and his friends toast into the lens, faces expressionless." loading="lazy"><figcaption><p class="no">09 · 00:17–00:19 · 2 s</p><p class="what">The man from the opening and his friends toast into the lens, faces expressionless.</p><p class="how">Ultra-wide, low angle, flash</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-10.jpg" alt="Storyboard 10: The pit from above, the chandelier dims." loading="lazy"><figcaption><p class="no">10 · 00:19–00:21 · 2 s</p><p class="what">The pit from above, the chandelier dims.</p><p class="how">Drone · in the auditorium: music loud</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-11.jpg" alt="Storyboard 11: Darkness. The daughter holds her breath." loading="lazy"><figcaption><p class="no">11 · 00:21–00:23 · 2 s</p><p class="what">Darkness. The daughter holds her breath.</p><p class="how">Wide angle, very close · music loud</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-12.jpg" alt="Storyboard 12: Trombone: the theme kicks in." loading="lazy"><figcaption><p class="no">12 · 00:23–00:24 · 1 s</p><p class="what">Trombone: the theme kicks in.</p><p class="how">Insert · music loud</p></figcaption></figure>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="ch-head"><h3>The auditorium</h3><p class="mono gold">00:24–00:36 · 3/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-13.jpg" alt="Storyboard 13: The daughter is overwhelmed, the mother watches her." loading="lazy"><figcaption><p class="no">13 · 00:24–00:26 · 2 s</p><p class="what">The daughter is overwhelmed, the mother watches her.</p><p class="how">Wide angle, very close, from the side</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-14.jpg" alt="Storyboard 14: Box: everyone looks at the stage, the two of them into the lens. His hand rests on hers." loading="lazy"><figcaption><p class="no">14 · 00:26–00:28 · 2 s</p><p class="what">Box: everyone looks at the stage, the two of them into the lens. His hand rests on hers.</p><p class="how">Frontal, centred</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-15.jpg" alt="Storyboard 15: Top gallery: the man from the opening, loud a moment ago, now completely still. Tears." loading="lazy"><figcaption><p class="no">15 · 00:28–00:30 · 2 s</p><p class="what">Top gallery: the man from the opening, loud a moment ago, now completely still. Tears.</p><p class="how">Wide angle, very close</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-16.jpg" alt="Storyboard 16: He looks out over the full auditorium and spots the daughter below." loading="lazy"><figcaption><p class="no">16 · 00:30–00:33 · 3 s</p><p class="what">He looks out over the full auditorium and spots the daughter below.</p><p class="how">Split diopter</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-17.jpg" alt="Storyboard 17: She sees him and waves up secretly. The mother nods along." loading="lazy"><figcaption><p class="no">17 · 00:33–00:35 · 2 s</p><p class="what">She sees him and waves up secretly. The mother nods along.</p><p class="how">Wide angle, very close</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-18.jpg" alt="Storyboard 18: Timpani, final beat." loading="lazy"><figcaption><p class="no">18 · 00:35–00:36 · 1 s</p><p class="what">Timpani, final beat.</p><p class="how">Insert · final chord</p></figcaption></figure>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="ch-head"><h3>Finale</h3><p class="mono gold">00:36–00:45 · 4/4</p></div>
+        <div class="frames">
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-19.jpg" alt="Storyboard 19: Caught out, he wipes away the tear, laughs and waves back." loading="lazy"><figcaption><p class="no">19 · 00:36–00:38 · 2 s</p><p class="what">Caught out, he wipes away the tear, laughs and waves back.</p><p class="how">Wide angle, very close · chord</p></figcaption></figure>
+          <figure class="frame"><img src="../staatsoper-kinospot/img/sb-20.jpg" alt="Storyboard 20: The chord fades. The mother looks at her child and cries, the daughter takes her hand." loading="lazy"><figcaption><p class="no">20 · 00:38–00:43 · 5 s</p><p class="what">The chord fades. The mother looks at her child and cries, the daughter takes her hand.</p><p class="how">Calm handheld · fade-out</p></figcaption></figure>
+          <figure class="frame"><div class="black"><span>“Bavarian State Opera.<br>A house for everyone.”</span></div><figcaption><p class="no">End · 00:43–00:45 · 2 s</p><p class="what">Black, tagline.</p><p class="how">Silence</p></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pad" id="shotlist">
+    <div class="inner">
+      <div class="kick"><p class="mono gold">Shotlist</p><p class="mono">Shots 01–20</p></div>
+      <div class="tablewrap">
+        <table class="shotlist">
+          <thead><tr><th>No.</th><th>Timecode</th><th>Picture</th><th>Location</th></tr></thead>
+          <tbody><tr><td class="n">01</td><td class="t">00:00–00:04</td><td>Behind the man in the puffer coat, tickets, front steps</td><td class="o">Max-Joseph-Platz</td></tr><tr><td class="n">02</td><td class="t">00:04–00:05</td><td>Oboe</td><td class="o">Orchestra pit</td></tr><tr><td class="n">03</td><td class="t">00:05–00:07</td><td>Elderly couple frontal, flash</td><td class="o">Front steps</td></tr><tr><td class="n">04</td><td class="t">00:07–00:09</td><td>Entrance from inside</td><td class="o">Entrance</td></tr><tr><td class="n">05</td><td class="t">00:09–00:10</td><td>High heels in the crowd</td><td class="o">Foyer</td></tr><tr><td class="n">06</td><td class="t">00:10–00:12</td><td>Cloakroom, top shot</td><td class="o">Cloakroom</td></tr><tr><td class="n">07</td><td class="t">00:12–00:15</td><td>Lipstick at the mirror</td><td class="o">Ladies’ room</td></tr><tr><td class="n">08</td><td class="t">00:15–00:17</td><td>Coat in the column foyer, tableau</td><td class="o">Column foyer</td></tr><tr><td class="n">09</td><td class="t">00:17–00:19</td><td>Friends toast into the lens, flash</td><td class="o">Bar</td></tr><tr><td class="n">10</td><td class="t">00:19–00:21</td><td>Pit from above, chandelier dims</td><td class="o">Auditorium</td></tr><tr><td class="n">11</td><td class="t">00:21–00:23</td><td>Daughter holds her breath</td><td class="o">1st tier</td></tr><tr><td class="n">12</td><td class="t">00:23–00:24</td><td>Trombone, theme kicks in</td><td class="o">Orchestra pit</td></tr><tr><td class="n">13</td><td class="t">00:24–00:26</td><td>Daughter overwhelmed</td><td class="o">1st tier</td></tr><tr><td class="n">14</td><td class="t">00:26–00:28</td><td>Elderly couple in the box</td><td class="o">Box</td></tr><tr><td class="n">15</td><td class="t">00:28–00:30</td><td>Man in the gallery, tears</td><td class="o">Gallery</td></tr><tr><td class="n">16</td><td class="t">00:30–00:33</td><td>He spots the daughter, split diopter</td><td class="o">Gallery, 1st tier</td></tr><tr><td class="n">17</td><td class="t">00:33–00:35</td><td>Daughter waves up</td><td class="o">1st tier</td></tr><tr><td class="n">18</td><td class="t">00:35–00:36</td><td>Timpani, final beat</td><td class="o">Orchestra pit</td></tr><tr><td class="n">19</td><td class="t">00:36–00:38</td><td>Man waves back</td><td class="o">Gallery</td></tr><tr><td class="n">20</td><td class="t">00:38–00:43</td><td>Mother cries, daughter takes her hand</td><td class="o">1st tier</td></tr><tr><td class="n">End</td><td class="t">00:43–00:45</td><td>Black, tagline</td><td class="o">–</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pad" id="fragen">
+    <div class="inner">
+      <div class="kick"><p class="mono gold">Open questions</p><p class="mono">For the Bavarian State Opera</p></div>
+      <div class="qs">
+        <div class="q"><h3>Departments and stock</h3><ul><li>Could we put our heads of department in touch with your lighting, set design and costume teams? Together we could see where working together makes sense and which costumes, props or stage elements from your stock could be used in the film.</li></ul></div>
+        <div class="q"><h3>Make-up, hair and styling</h3><ul><li>Would it be possible in principle for someone from your team to support us in prep or on the shoot?</li></ul></div>
+        <div class="q"><h3>Lighting equipment and support on set</h3><ul><li>Is there lighting equipment in the house that we could use for the shoot?</li><li>Would your lighting team have capacity to support us with the setup or during the shoot?</li><li>Could someone from your technical team be our contact on set?</li></ul></div>
+        <div class="q"><h3>Casting and extras</h3><ul><li>Could staff or artists from your house take part as extras or in small roles?</li><li>Could you also help us find further extras?</li><li>Would opera tickets be an option as a thank-you for participants?</li></ul></div>
+        <div class="q"><h3>Music, sound design and mix</h3><ul><li>The general director has asked for the “Ride of the Valkyries” for the spot. Do you have a recording that could be used for the film?</li><li>How could we clear the usage rights for cinema and social media?</li><li>Would your team in principle have capacity to take on the sound design and the final mix? Would a 5.1 cinema mix be possible in that case?</li></ul></div>
+        <div class="q"><h3>Recce and camera test</h3><ul><li>When could we come by with our director for a location recce and a short camera test?</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="endcard pad">
+    <div class="inner">
+      <p class="mono gold">Black. Tagline.</p>
+      <h2 style="margin-top:18px">Bavarian State Opera.<br>A house for everyone.</h2>
+      <p class="claimline">Haus der Begegnung · Cinema spot 45 sec.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pad">
+  <div class="inner">
+    <span>IVORY creative studio · Concept for the Bavarian State Opera · As of 30 Nov 2026</span>
+    <span>Storyboard images and mood stills are drafts, not footage of the State Opera</span>
+  </div>
+</footer>
+
+</body>
+</html>
