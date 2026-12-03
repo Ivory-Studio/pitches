@@ -194,6 +194,17 @@ table.shotlist td.o { color: var(--body); }
 .q li::before { content: ""; position: absolute; left: 0; top: .78em; width: 8px; height: 1px; background: var(--gold); }
 @media (max-width: 960px) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qs { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .frames { grid-template-columns: 1fr; } }
+
+.rtext { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.rtext p:not(.lead) { font-size: 18px; line-height: 1.7; color: var(--body); max-width: 64ch; }
+#regie .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 64px; gap: 48px 56px; }
+.ptext { font-size: 16.5px; line-height: 1.7; color: var(--body); }
+.wish { border-left: 2px solid var(--gold); padding: 6px 0 6px 24px; margin-bottom: 36px; max-width: 900px; display: flex; flex-direction: column; gap: 10px; }
+.wish h3 { font-size: 30px; line-height: 1; }
+.wish p { font-size: 17px; line-height: 1.65; color: var(--ivory); }
+table.castlist td.fig { font-family: var(--poster); text-transform: uppercase; font-size: 20px; color: var(--ivory); white-space: nowrap; }
+table.castlist td { font-size: 15px; line-height: 1.5; }
+@media (max-width: 960px) { #regie .cast { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -219,20 +230,36 @@ table.shotlist td.o { color: var(--body); }
 
 <nav class="nav pad" aria-label="Kapitel">
   <div class="inner mono">
-    <a href="#idee">Idee</a>
+    <a href="#regie">Regie</a>
     <a href="#storyboard">Storyboard</a>
     <a href="#shotlist">Shotlist</a>
+    <a href="#cast">Cast</a>
     <a href="#fragen">Offene Fragen</a>
   </div>
 </nav>
 
 <main>
-  <section class="block pad" id="idee">
+  <section class="block pad" id="regie">
     <div class="inner">
-      <div class="kick"><p class="mono gold">Die Idee</p><p class="mono">45 Sek.</p></div>
+      <div class="kick"><p class="mono gold">Regie · Sebastian Husak</p><p class="mono">Regie-Statement</p></div>
       <div class="two">
-        <h2>Bevor sich der Vorhang hebt, gehört die Bühne dem Publikum.</h2>
-        <p class="lead">Der Spot erzählt einen Abend an der Bayerischen Staatsoper vom Max-Joseph-Platz über Garderobe und Foyer bis in den Saal, wo sich zweitausend Fremde für ein paar Stunden einen Raum teilen. Der Schnitt springt im Takt der Musik von Moment zu Moment, laut, roh und mit hartem Blitzlicht, während jedes einzelne Bild so streng komponiert und makellos ausgeleuchtet ist wie eine Luxuskampagne aus Paris oder New York.</p>
+        <h2>Ein Haus der Begegnung und ein Haus für alle.</h2>
+        <div class="rtext">
+          <p class="lead">Wir wollen im Prinzip innerhalb von 90 bzw. 40 Sekunden (2 Versionen) einen Sprung durch einen Abend erzählen. Laut, schrill, aber nicht random und nicht abgehoben. Wir wollen stylisch sein, ohne dass es zu exklusiv oder elitär wirkt.</p>
+          <p>Der Spot erzählt einen Abend an der Bayerischen Staatsoper vom Max-Joseph-Platz über Garderobe und Foyer bis in den Saal, wo sich zweitausend Fremde für ein paar Stunden einen Raum teilen. Der Schnitt springt im Takt der Musik von Moment zu Moment, laut, roh und mit hartem Blitzlicht, während jedes einzelne Bild so streng komponiert und makellos ausgeleuchtet ist wie eine Luxuskampagne aus Paris oder New York.</p>
+          <p>Die einzelnen Szenen und Vignetten gehen ineinander über und sprechen in der Montage miteinander. Während der Pauker im Orchestergraben seine Felle testet, laufen High Heels im selben Takt über den Marmor.</p>
+          <p>Dabei gibt es ein paar Protagonist*innen, an die wir uns heften:</p>
+        </div>
+      </div>
+      <div class="cast">
+        <div class="person"><p class="mono gold">Sophia, Alter TBC · Svenja, um die 40</p><h3>Sophia &amp; Svenja</h3><p class="ptext">SOPHIA (Alter TBC) ist mit ihrer Mutter SVENJA (um die 40) zum ersten Mal in der Oper. Die beiden sind spät dran, und die Mutter drängt, damit sie pünktlich am Platz sitzen, während Sophia mit großen Kinderaugen immer wieder hängen bleibt: am beeindruckenden Haupteingang, am Kronleuchter, an der Mischung aus schicker Abendgarderobe, interessanten Gesichtern, Trubel und Gedränge. Wir nehmen teilweise ihre Perspektive ein, sind untersichtig und weitwinklig, schweben in die Räume hinein, und ihre Blicke kreuzen sich mit denen der anderen Protagonist*innen. Wir spüren die Aufregung, als das Licht ausgeht und der Vorhang sich öffnet. Am Ende gleicht sich der Ausdruck der anderen dem des Kindes an: Staunen, pure Emotion und das Gefühl, in die Musik, das Stück und den Abend hineingezogen zu werden.</p></div>
+        <div class="person"><p class="mono gold">um die 70</p><h3>Isolde &amp; Gregor</h3><p class="ptext">Das ältere Ehepaar ISOLDE und GREGOR (um die 70) gehört eher zum Stammpublikum. Die beiden haben anfangs etwas Unnahbares, Kühles und lassen sich im Laufe des Abends „aufweichen“ und mitreißen. Vielleicht ist Isolde zu Beginn noch leicht genervt von Sophia, dem ahnungslosen Kind in der Oper, und am Ende nähert sich ihr Blick dem von Sophia an. Ihr läuft eine Träne herunter, während Gregor ihre Hand nimmt, und Wärme breitet sich zwischen den beiden aus. Hier fühlen sie sich zu Hause, hier können sie ihren Emotionen für ein paar Stunden freien Lauf lassen.</p></div>
+        <div class="person"><p class="mono gold">um die 30, mit drei Freund*innen</p><h3>Sandro</h3><p class="ptext">SANDRO (um die 30) geht mit drei Freund*innen in die Oper. Er hat die Karten geschenkt bekommen, war schon lange nicht mehr dort und erwartet eher einen Abend zum Sehen und Gesehenwerden. Die Gruppe sieht stylisch aus, aber wir ordnen sie nicht der „Upper Class“ zu. Zwischen der Gruppe, Sophia und dem älteren Ehepaar gibt es kurze Blickwechsel und ein abgeklärtes Lächeln. Sie freuen sich auf den Abend, strahlen aber Coolness aus, und wenn ihnen langweilig wird, gehen sie halt in der Pause. Doch auch diese Millennial-Attitüde bricht über den Abend auf. Die Musik, das gemeinsame Erlebnis und die Emotionen reißen Sandro mit, und er denkt an die Abende zurück, an denen ihn sein Vater in die Oper mitgenommen hat. Er erkennt sich in Sophia wieder und lässt diese Nostalgie zu. Die Fassade fällt, und er kann loslassen.</p></div>
+        <div class="person"><p class="mono gold">Musiker*innen des Staatsorchesters</p><h3>Das Orchester</h3><p class="ptext">Das ORCHESTER und seine Musiker*innen zeigen wir ebenfalls als Teil des Kollektivs. Sie sitzen mit dem Publikum im selben Raum. Über den Abend verschwinden die Einzelnen in einem gemeinsamen Gefühl, bevor jeder wieder ins eigene Leben zurückkehrt.</p></div>
+      </div>
+      <div class="two" style="margin-top:56px">
+        <p class="mono gold">Im Schnitt</p>
+        <p class="lead">Die Verbindung der Figuren, das Haus der Begegnung, entsteht dabei vor allem im Schnitt. Shots, Details und Vignetten antworten aufeinander und machen so die Begegnungen sichtbar, ohne dass wir sie zwangsweise innerhalb eines Takes zeigen müssen. Daraus ergibt sich eine ganz eigene, filmische Bild- und Tonwelt, die einem Kinoerlebnis gerecht wird und die Zuschauer*innen im Idealfall kurz innehalten lässt.</p>
       </div>
     </div>
   </section>
@@ -291,6 +318,22 @@ table.shotlist td.o { color: var(--body); }
         <table class="shotlist">
           <thead><tr><th>Nr.</th><th>Timecode</th><th>Bild</th><th>Ort</th></tr></thead>
           <tbody><tr><td class="n">01</td><td class="t">00:00–00:04</td><td>Hinter dem Mann im Daunenmantel, Tickets, Freitreppe</td><td class="o">Max-Joseph-Platz</td></tr><tr><td class="n">02</td><td class="t">00:04–00:05</td><td>Oboe</td><td class="o">Graben</td></tr><tr><td class="n">03</td><td class="t">00:05–00:07</td><td>Altes Paar frontal, Blitz</td><td class="o">Freitreppe</td></tr><tr><td class="n">04</td><td class="t">00:07–00:09</td><td>Einlass von innen</td><td class="o">Eingang</td></tr><tr><td class="n">05</td><td class="t">00:09–00:10</td><td>Highheels im Gedränge</td><td class="o">Foyer</td></tr><tr><td class="n">06</td><td class="t">00:10–00:12</td><td>Garderobe, Topshot</td><td class="o">Garderobe</td></tr><tr><td class="n">07</td><td class="t">00:12–00:15</td><td>Lippenstift am Spiegel</td><td class="o">Damentoilette</td></tr><tr><td class="n">08</td><td class="t">00:15–00:17</td><td>Mantel im Säulenfoyer, Tableau</td><td class="o">Säulenfoyer</td></tr><tr><td class="n">09</td><td class="t">00:17–00:19</td><td>Freunde prosten in die Linse, Blitz</td><td class="o">Bar</td></tr><tr><td class="n">10</td><td class="t">00:19–00:21</td><td>Graben von oben, Kronleuchter dimmt</td><td class="o">Saal</td></tr><tr><td class="n">11</td><td class="t">00:21–00:23</td><td>Tochter hält den Atem an</td><td class="o">1. Rang</td></tr><tr><td class="n">12</td><td class="t">00:23–00:24</td><td>Posaune, Thema setzt ein</td><td class="o">Graben</td></tr><tr><td class="n">13</td><td class="t">00:24–00:26</td><td>Tochter überwältigt</td><td class="o">1. Rang</td></tr><tr><td class="n">14</td><td class="t">00:26–00:28</td><td>Altes Paar in der Loge</td><td class="o">Loge</td></tr><tr><td class="n">15</td><td class="t">00:28–00:30</td><td>Mann auf der Galerie, Tränen</td><td class="o">Galerie</td></tr><tr><td class="n">16</td><td class="t">00:30–00:33</td><td>Er entdeckt die Tochter, Split-Diopter</td><td class="o">Galerie, 1. Rang</td></tr><tr><td class="n">17</td><td class="t">00:33–00:35</td><td>Tochter winkt nach oben</td><td class="o">1. Rang</td></tr><tr><td class="n">18</td><td class="t">00:35–00:36</td><td>Pauke, letzter Schlag</td><td class="o">Graben</td></tr><tr><td class="n">19</td><td class="t">00:36–00:38</td><td>Mann winkt zurück</td><td class="o">Galerie</td></tr><tr><td class="n">20</td><td class="t">00:38–00:43</td><td>Mutter weint, Tochter nimmt ihre Hand</td><td class="o">1. Rang</td></tr><tr><td class="n">Ende</td><td class="t">00:43–00:45</td><td>Schwarz, Leitgedanke</td><td class="o">–</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pad" id="cast">
+    <div class="inner">
+      <div class="kick"><p class="mono gold">Castliste</p><p class="mono">Wunschliste · Stand 03.12.2026</p></div>
+      <div class="wish">
+        <h3>Eine Wunschliste, keine feste Besetzung</h3>
+        <p>Die Liste zeigt, wie wir uns die Figuren heute vorstellen. Besetzung, Looks und Kostüme sind noch nicht bestätigt und hängen vom Casting, von Verfügbarkeiten und Genehmigungen ab. Erfahrungsgemäß verändert sich im Casting einiges, und oft finden wir dort Gesichter, die eine Figur noch besser erzählen, als wir sie uns vorgestellt haben.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="shotlist castlist">
+          <thead><tr><th>Figur</th><th>Spielalter</th><th>Look und Kostüm (Wunsch)</th><th>Figur im Film</th></tr></thead>
+          <tbody><tr><td class="fig">Sophia</td><td class="o">ca. 10</td><td>Dunkle Locken, Sommersprossen, grünes Samtkleid mit weißem Kragen</td><td class="o">Ist mit ihrer Mutter zum ersten Mal in der Oper und bleibt immer wieder staunend hängen. Hält im Dunkeln den Atem an, entdeckt Sandro oben auf der Galerie und winkt ihm verstohlen zu.</td></tr><tr><td class="fig">Svenja</td><td class="o">um die 40</td><td>Dunkle Haare hochgesteckt, schwarzes Kleid, lila Schal</td><td class="o">Sophias Mutter. Etwas gehetzt, damit die beiden pünktlich am Platz sitzen. Im Saal schaut sie mehr auf ihre Tochter als auf die Bühne und weint am Ende, als der Akkord ausklingt.</td></tr><tr><td class="fig">Isolde</td><td class="o">um die 70</td><td>Weißer Bob, Brille, ganz in Schwarz</td><td class="o">Stammpublikum, seit fünfzig Jahren mit Gregor in der Oper. Kühl und unnahbar, steht reglos im Blitzlicht und schaut in die Linse. Erst in der Loge lässt sie ein Stück Wärme zu.</td></tr><tr><td class="fig">Gregor</td><td class="o">um die 70</td><td>Groß, weiße Haare, Smoking</td><td class="o">Isoldes Mann. Nimmt ihr den Mantel ab wie seit fünfzig Jahren, in der Loge liegt seine Hand auf ihrer.</td></tr><tr><td class="fig">Sandro</td><td class="o">um die 30</td><td>Glatze, Schnurrbart, oversized schwarzer Daunenmantel über dem Smoking</td><td class="o">Hat die Karten geschenkt bekommen und kommt mit seinen Freund*innen eher zum Sehen und Gesehenwerden. Laut und cool, bis er oben auf der Galerie ganz still wird, Tränen in den Augen hat und Sophia zurückwinkt.</td></tr><tr><td class="fig">Sandros Freund*innen (3)</td><td class="o">um die 30</td><td>Schwarzer Bob, platinblonder Buzzcut, lange dunkle Haare. Alle in Schwarz, Leder, Fliege</td><td class="o">Sandros Clique. Stylisch und abgeklärt, prosten an der Bar im harten Blitz mit regungslosen Gesichtern in die Kamera.</td></tr><tr><td class="fig">Orchester (Oboe, Posaune, Pauke)</td><td class="o">–</td><td>Konzertkleidung, Schwarz</td><td class="o">Kurze, sehr nahe Inserts aus dem Orchestergraben.</td></tr><tr><td class="fig">Publikum (8–10)</td><td class="o">gemischt</td><td>Abendgarderobe, von jung bis alt</td><td class="o">Das Publikum im Haus, wandert von Shot zu Shot und bleibt meist unscharf. Dazu zwei Garderobier*en.</td></tr></tbody>
         </table>
       </div>
     </div>
