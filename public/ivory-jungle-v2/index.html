@@ -7,12 +7,12 @@
 <title>IVORY creative studio – Agency Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Inter:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Jost:wght@400;500;600&family=Inter:wght@600&display=swap">
 <link rel="preload" as="image" href="img/wallpaper.webp">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#E4DAC4;overflow:hidden}
-body{font-family:'Cormorant Garamond',Georgia,serif;color:#23261D}
+body{font-family:Jost,'Futura',Arial,sans-serif;color:#23261D}
 a{color:#7A2230}a:hover{color:#23261D}
 #stage{position:absolute;left:50%;top:50%;width:1440px;height:810px;overflow:hidden;background:#ECE4D2;transform:translate(-50%,-50%)}
 .abs{position:absolute}
@@ -29,13 +29,16 @@ img{display:block}
 .scene{position:absolute;inset:0;display:none}
 .scene.on{display:block}
 .scene.on .rise{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
-.eyebrow{margin:0;font-family:'Cormorant SC',serif;font-size:18px;letter-spacing:.38em;color:#7A2230;font-weight:600}
-.h{margin:0;font-weight:400;font-style:italic}
-.lead{margin:0;font-size:24px;line-height:1.4;color:#33352B;font-weight:500}
+.eyebrow{margin:0;font-family:Jost,sans-serif;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#7A2230;font-weight:600}
+.h{margin:0;font-family:'League Spartan',Futura,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.92 !important}
+.tx{position:relative;display:inline-block}
+.tx::before{content:attr(data-text);position:absolute;left:.045em;top:.04em;width:100%;text-align:inherit;color:#FFFDF6;z-index:0}
+.tx>span{position:relative;z-index:1;color:transparent;background:url(img/type-texture.webp) center/cover;-webkit-background-clip:text;background-clip:text}
+.lead{margin:0;font-size:20px;line-height:1.5;color:#33352B;font-weight:400}
 .plaque{background:rgba(242,236,222,.93);border:1px solid rgba(160,132,78,.8);box-shadow:0 0 0 7px rgba(242,236,222,.55),0 18px 40px rgba(35,38,29,.12);padding:32px 44px}
 .col{display:flex;flex-direction:column;gap:8px;border-top:1px solid #A0844E;padding-top:16px}
-.col h3{margin:0;font-family:'Cormorant SC',serif;font-weight:600;font-size:19px;letter-spacing:.14em}
-.col p{margin:0;font-size:19px;line-height:1.42;color:#33352B;font-weight:500}
+.col h3{margin:0;font-family:Jost,sans-serif;font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.col p{margin:0;font-size:17px;line-height:1.5;color:#33352B;font-weight:400}
 .btn{cursor:pointer;transition:background .25s,color .25s}
 .btn:hover{background:#23261D !important;color:#ECE4D2 !important}
 /* film scenes */
@@ -47,10 +50,10 @@ img{display:block}
 .cover:hover .ring{transform:scale(1.08);background:rgba(122,34,48,.7)}
 .player.playing .cover{display:none}
 .caption{position:absolute;left:150px;top:150px;width:300px;padding:28px 30px;display:flex;flex-direction:column;gap:10px}
-.caption .client{font-family:'Cormorant SC',serif;font-weight:600;font-size:20px;letter-spacing:.3em;color:#7A2230}
-.caption .ttl{font-style:italic;font-size:50px;line-height:1}
-.caption .line{margin:0;font-size:20px;line-height:1.4;color:#33352B;font-weight:500}
-.caption .facts{margin:0;font-family:'Cormorant SC',serif;font-weight:600;font-size:15px;letter-spacing:.18em;color:#5C5A48;border-top:1px solid #A0844E;padding-top:12px}
+.caption .client{font-family:Jost,sans-serif;font-weight:600;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#7A2230}
+.caption .ttl{font-family:'League Spartan',Futura,sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:.92}
+.caption .line{margin:0;font-size:17px;line-height:1.5;color:#33352B;font-weight:400}
+.caption .facts{margin:0;font-family:Jost,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5C5A48;border-top:1px solid #A0844E;padding-top:12px}
 .overleaf{position:absolute;z-index:3;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .overleaf img{width:100%;height:auto}
 .scene.playing .overleaf{transform:scale(1.16)}
@@ -74,11 +77,13 @@ img{display:block}
 
   <div id="content">
     <section class="scene on" data-scene="0" aria-label="Prologue">
-      <div class="rise abs plaque" style="left:360px;right:360px;top:84px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
-        <p class="eyebrow">Ivory Productions · Munich</p>
-        <h1 class="h" style="font-size:78px;line-height:.98">Where big ideas roam free.</h1>
-        <p class="lead" style="max-width:560px">A creative production studio for agencies, from Munich to wherever the story leads.</p>
-        <button class="btn" data-go="1" style="margin-top:4px;height:46px;padding:0 30px;border-radius:23px;border:1px solid #23261D;background:transparent;color:#23261D;font:600 16px 'Cormorant SC',serif;letter-spacing:.3em">Enter</button>
+      <div class="rise abs" style="left:300px;right:300px;top:70px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+        <p class="eyebrow" style="background:rgba(242,236,222,.9);padding:6px 14px">Ivory Productions · Munich</p>
+        <h1 class="h" style="font-size:88px"><span class="tx" data-text="Where big ideas roam free."><span>Where big ideas roam free.</span></span></h1>
+        <div class="plaque" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 36px;margin-top:6px">
+          <p class="lead" style="max-width:520px">A creative production studio for agencies, from Munich to wherever the story leads.</p>
+          <button class="btn" data-go="1" style="height:44px;padding:0 30px;border-radius:22px;border:1px solid #23261D;background:transparent;color:#23261D;font:600 13px Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase">Enter</button>
+        </div>
       </div>
     </section>
 
@@ -86,7 +91,7 @@ img{display:block}
       <div class="rise abs plaque" style="left:300px;right:300px;top:96px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px">
         <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
           <p class="eyebrow">I — Who we are</p>
-          <h2 class="h" style="font-size:58px;line-height:1.02">A gentle giant for your productions.</h2>
+          <h2 class="h" style="font-size:56px"><span class="tx" data-text="A gentle giant for your productions."><span>A gentle giant for your productions.</span></span></h2>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;text-align:left">
           <div class="col"><h3>Built for agencies</h3><p>We plug into your team, from treatment to final grade, and keep your client in the spotlight.</p></div>
@@ -101,7 +106,7 @@ img{display:block}
       <div class="rise plaque caption">
         <p class="eyebrow" style="font-size:15px">II — Work · 01 / 03</p>
         <span class="client">LinkedIn</span>
-        <span class="ttl">Find Your In.</span>
+        <span class="ttl"><span class="tx" data-text="Find Your In."><span>Find Your In.</span></span></span>
         <p class="line">A campaign rolled out at scale. Loud, colourful, wild.</p>
         <p class="facts">Campaign film</p>
       </div>
@@ -118,7 +123,7 @@ img{display:block}
       <div class="rise plaque caption">
         <p class="eyebrow" style="font-size:15px">II — Work · 02 / 03</p>
         <span class="client">PUMA</span>
-        <span class="ttl">Around the World.</span>
+        <span class="ttl"><span class="tx" data-text="Around the World."><span>Around the World.</span></span></span>
         <p class="line">A repeatable employer brand system: personal films about international offices, teams and working culture.</p>
         <p class="facts">18 countries · 40 shoot days · 300+ stills</p>
       </div>
@@ -135,7 +140,7 @@ img{display:block}
       <div class="rise plaque caption">
         <p class="eyebrow" style="font-size:15px">II — Work · 03 / 03</p>
         <span class="client">Porsche</span>
-        <span class="ttl">Eileen.</span>
+        <span class="ttl"><span class="tx" data-text="Eileen."><span>Eileen.</span></span></span>
         <p class="line">Cayenne Active × Eileen Gu.</p>
         <p class="facts">Brand film · 49 sec</p>
       </div>
@@ -150,9 +155,9 @@ img{display:block}
     <section class="scene" data-scene="5" aria-label="Contact">
       <div class="rise abs plaque" style="left:300px;right:300px;top:90px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
         <p class="eyebrow">III — Contact</p>
-        <h2 class="h" style="font-size:62px;line-height:1.02">Elephants never forget. Neither will your client.</h2>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;font-size:22px;color:#33352B;font-weight:500">
-          <span><span style="font-family:'Cormorant SC',serif;font-weight:600;letter-spacing:.12em;color:#23261D">Jan Linnartz</span> · [ROLE]</span>
+        <h2 class="h" style="font-size:54px"><span class="tx" data-text="Elephants never forget. Neither will your client."><span>Elephants never forget. Neither will your client.</span></span></h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;font-size:18px;color:#33352B;font-weight:400">
+          <span><span style="font-weight:600;letter-spacing:.06em;color:#23261D">Jan Linnartz</span> · [ROLE]</span>
           <a href="mailto:[EMAIL]">[EMAIL]</a>
           <span>[PHONE]</span>
           <a href="https://ivory-productions.com" target="_blank" rel="noopener">ivory-productions.com</a>
@@ -181,7 +186,7 @@ img{display:block}
 
   <nav id="nav" aria-label="Presentation">
     <div class="pill">
-      <span id="counter" style="font-family:'Cormorant SC',serif;font-size:15px;letter-spacing:.24em;font-weight:600;min-width:190px">Prologue</span>
+      <span id="counter" style="font-family:Jost,sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;min-width:190px">Prologue</span>
       <div style="display:flex;gap:8px;align-items:center" id="dots"></div>
       <button class="round btn" id="prev" aria-label="Previous"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 L8 12 L15 19"/></svg></button>
       <button class="round btn" id="next" aria-label="Next"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5 L16 12 L9 19"/></svg></button>
