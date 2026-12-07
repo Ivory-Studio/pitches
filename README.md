@@ -15,3 +15,4 @@ Site files live in `public/`. Run `npm run dev` for a local preview.
 - `/staatsoper-kinospot/` · Bayerische Staatsoper – Haus der Begegnung (Kinospot 30 Sek. und Langversion 1:30, Moodfilm, German)
 - `/staatsoper-kinospot-en/` · Bavarian State Opera – Haus der Begegnung, English version (images from `/staatsoper-kinospot/img/`)
 - `/ek-filmkonzept/` · e+k AG – Konzept Filmkommunikation (modulares Filmsystem für internationale Investoren, 16 Folien mit Systemgrafiken, German)
+- `/ek-filmkonzept-en/` · e+k AG – Film Communication Concept, English version (images from `/ek-filmkonzept/media/`)
