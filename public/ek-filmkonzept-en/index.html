@@ -30,6 +30,12 @@ body.idle #bar{opacity:0}
 #progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);transition:width .4s ease}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
 .notes{display:none}
+.lang{display:flex;align-items:center;gap:2px;margin-left:4px;padding-left:8px;border-left:1px solid rgba(242,238,232,.25)}
+.lang b,.lang a{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:999px;font-weight:600;letter-spacing:.06em;text-decoration:none}
+.lang b{background:rgba(242,238,232,.16);color:var(--ink)}
+.lang a{color:var(--muted)}
+.lang a:hover{color:var(--ink);background:rgba(242,238,232,.12)}
+.lang a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 </style>
 <div id="progress"></div>
 <div id="viewport"><div id="stage">
@@ -156,6 +162,7 @@ body.idle #bar{opacity:0}
 <span id="count" aria-live="polite">1 / 16</span>
 <button id="next" type="button" aria-label="Next slide">&#8594;</button>
 <button id="full" type="button">Fullscreen</button>
+<span class="lang"><a id="lang" href="../ek-filmkonzept/" hreflang="de" lang="de" aria-label="German version">DE</a><b aria-current="true">EN</b></span>
 </nav>
 <script>
 (function(){
@@ -189,3 +196,4 @@ addEventListener('resize',fit);addEventListener('hashchange',function(){var n=sl
 var start=slides.findIndex(function(s){return '#'+s.id===location.hash});show(start<0?0:start);
 })();
 </script>
+<script>(function(){var a=document.getElementById('lang');if(!a)return;var base=a.getAttribute('href');a.addEventListener('click',function(e){e.stopPropagation();a.setAttribute('href',base+location.hash);});})();</script>
