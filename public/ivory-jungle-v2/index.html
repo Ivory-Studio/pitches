@@ -42,18 +42,18 @@ img{display:block}
 .btn{cursor:pointer;transition:background .25s,color .25s}
 .btn:hover{background:#23261D !important;color:#ECE4D2 !important}
 /* film scenes */
-.player{position:absolute;left:470px;top:104px;width:820px;height:470px;padding:10px;background:rgba(242,236,222,.96);border:1px solid rgba(160,132,78,.85);box-shadow:0 0 0 7px rgba(242,236,222,.5),0 24px 60px rgba(35,38,29,.22)}
+.player{position:absolute;left:310px;top:192px;width:820px;height:470px;padding:10px;background:rgba(242,236,222,.96);border:1px solid rgba(160,132,78,.85);box-shadow:0 0 0 7px rgba(242,236,222,.5),0 24px 60px rgba(35,38,29,.22)}
 .player video{display:block;width:100%;height:100%;object-fit:cover;background:#111}
 .player.playing video{object-fit:contain}
 .cover{position:absolute;inset:10px;border:0;padding:0;cursor:pointer;background:transparent;display:flex;align-items:center;justify-content:center}
 .cover .ring{width:92px;height:92px;border-radius:46px;border:1px solid #F2ECDE;background:rgba(31,35,27,.42);display:flex;align-items:center;justify-content:center;transition:transform .4s ease,background .4s ease}
 .cover:hover .ring{transform:scale(1.08);background:rgba(122,34,48,.7)}
 .player.playing .cover{display:none}
-.caption{position:absolute;left:150px;top:150px;width:300px;padding:28px 30px;display:flex;flex-direction:column;gap:10px}
-.caption .client{font-family:Jost,sans-serif;font-weight:600;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#7A2230}
-.caption .ttl{font-family:'League Spartan',Futura,sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:.92}
-.caption .line{margin:0;font-size:17px;line-height:1.5;color:#33352B;font-weight:400}
-.caption .facts{margin:0;font-family:Jost,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5C5A48;border-top:1px solid #A0844E;padding-top:12px}
+.filmhead{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:center}
+.filmhead .plaque{padding:16px 40px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:760px}
+.ftitle{font-size:46px}
+.fline{margin:0;font-size:16px;line-height:1.4;color:#33352B}
+.fline .facts{display:inline-block;margin-left:10px;padding-left:12px;border-left:1px solid #A0844E;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5C5A48}
 .overleaf{position:absolute;z-index:3;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .overleaf img{width:100%;height:auto}
 .scene.playing .overleaf{transform:scale(1.16)}
@@ -103,55 +103,44 @@ img{display:block}
       </div>
     </section>
 
-    <!-- FILM 1 -->
     <section class="scene film" data-scene="2" aria-label="LinkedIn – Find Your In">
-      <div class="rise plaque caption">
-        <p class="eyebrow" style="font-size:11px;letter-spacing:.26em;white-space:nowrap">II — Work · 01 / 03</p>
-        <span class="client">LinkedIn</span>
-        <span class="ttl"><span class="tx" data-text="Find Your In."><span>Find Your In.</span></span></span>
-        <p class="line">A campaign rolled out at scale. Loud, colourful, wild.</p>
-        <p class="facts">Campaign film</p>
-      </div>
+      <div class="rise filmhead"><div class="plaque">
+        <p class="eyebrow">Work 01 / 03 · LinkedIn</p>
+        <h2 class="h ftitle"><span class="tx" data-text="Find Your In."><span>Find Your In.</span></span></h2>
+        <p class="fline">A campaign rolled out at scale. Loud, colourful, wild. <span class="facts">Campaign film</span></p>
+      </div></div>
       <div class="rise player" style="animation-delay:.15s">
         <video preload="none" playsinline poster="img/poster-linkedin.webp" data-src="https://bzdfahumhkjas3hb.public.blob.vercel-storage.com/assets/linkedin-find-your-in.mp4"></video>
         <button class="cover" aria-label="Play LinkedIn – Find Your In"><span class="ring"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#F2ECDE"/></svg></span></button>
       </div>
-      <div class="overleaf" style="transform-origin:100% 40%;left:1150px;top:30px;width:250px" data-gx="80px" data-gy="-60px"><div class="in"><div class="sway" style="transform-origin:100% 0"><img src="img/foliage.webp" alt="" style="transform:scaleX(-1) rotate(-14deg)"></div></div></div>
-      <div class="overleaf" style="transform-origin:100% 40%;left:1190px;top:330px;width:200px" data-gx="90px" data-gy="20px"><div class="in"><div class="sway" style="transform-origin:100% 50%;animation-delay:-3s"><img src="img/foliage.webp" alt="" style="transform:scaleX(-1) rotate(12deg)"></div></div></div>
+      <div class="overleaf" style="transform-origin:0% 50%;left:190px;top:250px;width:230px" data-gx="-90px" data-gy="0px"><div class="in"><div class="sway" style="transform-origin:0 50%"><img src="img/foliage.webp" alt="" style="transform:rotate(8deg)"></div></div></div>
+      <div class="overleaf" style="transform-origin:100% 50%;left:1020px;top:250px;width:230px" data-gx="90px" data-gy="0px"><div class="in"><div class="sway" style="transform-origin:100% 50%;animation-delay:-3s"><img src="img/foliage.webp" alt="" style="transform:scaleX(-1) rotate(8deg)"></div></div></div>
     </section>
-
-    <!-- FILM 2 -->
     <section class="scene film" data-scene="3" aria-label="PUMA – Around the World">
-      <div class="rise plaque caption">
-        <p class="eyebrow" style="font-size:11px;letter-spacing:.26em;white-space:nowrap">II — Work · 02 / 03</p>
-        <span class="client">PUMA</span>
-        <span class="ttl"><span class="tx" data-text="Around the World."><span>Around the World.</span></span></span>
-        <p class="line">A repeatable employer brand system: personal films about international offices, teams and working culture.</p>
-        <p class="facts">18 countries · 40 shoot days · 300+ stills</p>
-      </div>
+      <div class="rise filmhead"><div class="plaque">
+        <p class="eyebrow">Work 02 / 03 · PUMA</p>
+        <h2 class="h ftitle"><span class="tx" data-text="Around the World."><span>Around the World.</span></span></h2>
+        <p class="fline">Personal films about international offices, teams and working culture. <span class="facts">18 countries · 40 shoot days · 300+ stills</span></p>
+      </div></div>
       <div class="rise player" style="animation-delay:.15s">
         <video preload="none" playsinline poster="img/poster-puma.webp" data-src="https://bzdfahumhkjas3hb.public.blob.vercel-storage.com/assets/puma-barcelona.mp4"></video>
-        <button class="cover" aria-label="Play PUMA – Around the World, Barcelona"><span class="ring"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#F2ECDE"/></svg></span></button>
+        <button class="cover" aria-label="Play PUMA – Around the World"><span class="ring"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#F2ECDE"/></svg></span></button>
       </div>
-      <div class="overleaf" style="transform-origin:0% 40%;left:400px;top:20px;width:230px" data-gx="-80px" data-gy="-60px"><div class="in"><div class="sway" style="transform-origin:0 0"><img src="img/foliage.webp" alt="" style="transform:rotate(-18deg)"></div></div></div>
-      <div class="overleaf" style="transform-origin:100% 40%;left:1170px;top:250px;width:230px" data-gx="90px" data-gy="0px"><div class="in"><div class="sway" style="transform-origin:100% 50%;animation-delay:-2s"><img src="img/foliage.webp" alt="" style="transform:scaleX(-1) rotate(6deg)"></div></div></div>
+      <div class="overleaf" style="transform-origin:0% 50%;left:190px;top:250px;width:230px" data-gx="-90px" data-gy="0px"><div class="in"><div class="sway" style="transform-origin:0 50%"><img src="img/foliage.webp" alt="" style="transform:rotate(8deg)"></div></div></div>
+      <div class="overleaf" style="transform-origin:100% 50%;left:1020px;top:250px;width:230px" data-gx="90px" data-gy="0px"><div class="in"><div class="sway" style="transform-origin:100% 50%;animation-delay:-3s"><img src="img/foliage.webp" alt="" style="transform:scaleX(-1) rotate(8deg)"></div></div></div>
     </section>
-
-    <!-- FILM 3 -->
     <section class="scene film" data-scene="4" aria-label="Porsche – Eileen">
-      <div class="rise plaque caption">
-        <p class="eyebrow" style="font-size:11px;letter-spacing:.26em;white-space:nowrap">II — Work · 03 / 03</p>
-        <span class="client">Porsche</span>
-        <span class="ttl"><span class="tx" data-text="Eileen."><span>Eileen.</span></span></span>
-        <p class="line">Cayenne Active × Eileen Gu.</p>
-        <p class="facts">Brand film · 49 sec</p>
-      </div>
+      <div class="rise filmhead"><div class="plaque">
+        <p class="eyebrow">Work 03 / 03 · Porsche</p>
+        <h2 class="h ftitle"><span class="tx" data-text="Eileen."><span>Eileen.</span></span></h2>
+        <p class="fline">Cayenne Active × Eileen Gu. <span class="facts">Brand film · 49 sec</span></p>
+      </div></div>
       <div class="rise player" style="animation-delay:.15s">
         <video preload="none" playsinline poster="img/poster-porsche.webp" data-src="https://bzdfahumhkjas3hb.public.blob.vercel-storage.com/assets/PORSCHExEILEEN_16x9_49s_16x9_MASTER.mp4"></video>
         <button class="cover" aria-label="Play Porsche – Eileen"><span class="ring"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#F2ECDE"/></svg></span></button>
       </div>
-      <div class="overleaf" style="transform-origin:100% 40%;left:1140px;top:10px;width:270px" data-gx="80px" data-gy="-70px"><div class="in"><div class="sway" style="transform-origin:100% 0"><img src="img/foliage.webp" alt="" style="transform:scaleX(-1) rotate(-20deg)"></div></div></div>
-      <div class="overleaf" style="transform-origin:0% 40%;left:410px;top:300px;width:200px" data-gx="-80px" data-gy="20px"><div class="in"><div class="sway" style="transform-origin:0 50%;animation-delay:-4s"><img src="img/foliage.webp" alt="" style="transform:rotate(10deg)"></div></div></div>
+      <div class="overleaf" style="transform-origin:0% 50%;left:190px;top:250px;width:230px" data-gx="-90px" data-gy="0px"><div class="in"><div class="sway" style="transform-origin:0 50%"><img src="img/foliage.webp" alt="" style="transform:rotate(8deg)"></div></div></div>
+      <div class="overleaf" style="transform-origin:100% 50%;left:1020px;top:250px;width:230px" data-gx="90px" data-gy="0px"><div class="in"><div class="sway" style="transform-origin:100% 50%;animation-delay:-3s"><img src="img/foliage.webp" alt="" style="transform:scaleX(-1) rotate(8deg)"></div></div></div>
     </section>
 
     <section class="scene" data-scene="5" aria-label="Contact">
@@ -201,10 +190,10 @@ img{display:block}
   var FILM = { 2: 1, 3: 1, 4: 1 };
   // [left, top, width, opacity] per scene
   var POS = {
-    elephant:  { p: [[520,505,400,1],[570,560,290,1],[180,585,230,1],[190,585,230,1],[180,585,230,1],[750,480,300,1]], flip: [0,1,1,1,1,0] },
+    elephant:  { p: [[520,505,400,1],[570,560,290,1],[95,575,220,1],[95,575,220,1],[95,575,220,1],[750,480,300,1]], flip: [0,1,1,1,1,0] },
     elephant2: { p: [[420,520,250,0],[420,520,250,0],[420,520,250,0],[420,520,250,0],[420,520,250,0],[430,470,250,1]], flip: [1,1,1,1,1,1] },
-    monkey:    { p: [[960,-60,340,1],[960,-30,330,1],[900,-90,300,1],[700,-95,300,1],[560,-95,300,1],[200,-40,320,1]], flip: [0,0,0,0,0,0] },
-    peacock:   { p: [[150,360,320,1],[1050,300,300,1],[1050,300,300,0],[1050,300,300,0],[1050,300,300,0],[1050,300,300,0]], flip: [0,1,1,1,1,1] }
+    monkey:    { p: [[960,-60,340,1],[960,-30,330,1],[960,-200,300,0],[960,-200,300,0],[960,-200,300,0],[200,-40,320,1]], flip: [0,0,0,0,0,0] },
+    peacock:   { p: [[150,360,320,1],[1050,300,300,1],[1120,540,240,1],[1120,540,240,1],[1120,540,240,1],[1050,300,300,0]], flip: [0,1,1,1,1,1] }
   };
   var content = document.getElementById('content'), border = document.getElementById('border');
   var scene = 0, busy = false, timer;
@@ -233,7 +222,7 @@ img{display:block}
     wl.style.transform = 'translateX(' + dx + 'px)';
     wr.style.transform = 'translateX(' + (-dx) + 'px) scaleX(-1)';
     wr.style.transitionDelay = '.05s';
-    border.style.transform = 'translateY(' + (!closed && film ? 120 : 0) + 'px)';
+    border.style.transform = 'translateY(' + (!closed && film ? 170 : 0) + 'px)';
   }
   function place() {
     Object.keys(POS).forEach(function (id) {
