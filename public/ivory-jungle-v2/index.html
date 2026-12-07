@@ -228,8 +228,8 @@ img{display:block}
     var film = !!FILM[scene];
     // two full-height jungle walls; closed, they overlap in the middle so no edge is ever visible
     var wl = document.getElementById('wl'), wr = document.getElementById('wr');
-    var dx = closed ? 760 : (film ? -170 : 0);
-    wl.style.left = '-930px'; wr.style.left = (1440 + 930 - 1317) + 'px';
+    var dx = closed ? 740 : (film ? -300 : 0);
+    wl.style.left = '-900px'; wr.style.left = (1440 + 900 - 1317) + 'px';
     wl.style.transform = 'translateX(' + dx + 'px)';
     wr.style.transform = 'translateX(' + (-dx) + 'px) scaleX(-1)';
     wr.style.transitionDelay = '.05s';
