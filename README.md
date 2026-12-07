@@ -17,3 +17,4 @@ Site files live in `public/`. Run `npm run dev` for a local preview.
 - `/ek-filmkonzept/` · e+k AG – Konzept Filmkommunikation (modulares Filmsystem für internationale Investoren, 17 Folien mit Systemgrafiken und Brandfilm, German)
 - `/ek-filmkonzept-en/` · e+k AG – Film Communication Concept, English version (images from `/ek-filmkonzept/media/`)
 - `/ivory-jungle/` · IVORY Agency Edition – interaktive Dschungel-Präsentation (handgemalte Illustrationen, Filme LinkedIn, PUMA, Porsche, English)
+- `/ivory-jungle-v2/` · IVORY Agency Edition V2 – eine Szene pro Film (LinkedIn, PUMA, Porsche) mit großem Player, Blätter ragen über den Rand (English)
